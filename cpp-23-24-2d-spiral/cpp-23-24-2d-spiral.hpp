@@ -4,14 +4,15 @@ void OuterSquare(int** arr, int counter, int i, int j, int size) {
   }
   j += size - 1;
   i += 1;
-  for (int n = 0; n < size - 2; ++n, ++counter) {
+  for (int n = 0; n < size - 1; ++n, ++counter) {
     arr[i + n][j] = counter;
   }
   i += size - 2;
-  for (int m = 0; m < size; ++m, ++counter) {
+  j -= 1;
+  for (int m = 0; m < size - 1; ++m, ++counter) {
     arr[i][j - m] = counter;
   }
-  j -= size - 1;
+  j -= size - 2;
   i -= 1;
   for (int n = 0; n < size - 2; ++n, ++counter) {
     arr[i - n][j] = counter;
