@@ -27,8 +27,7 @@ int** MakeSpiral(int n) {
   int iteration = n / 2 + n % 2;
   int i = 0;
   int j = 0;
-  for (; iteration > 0;
-       --iteration, ++i, ++j, counter += (n - 1) * 4, n -= 2) {
+  for (; iteration > 0; --iteration, ++i, ++j, counter += (n - 1) * 4, n -= 2) {
     OuterSquare(arr, counter, i, j, n);
   }
   return arr;
