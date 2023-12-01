@@ -1,10 +1,12 @@
 #pragma once
 #include <cstring>
+#include <vector>
 
 class String {
   size_t capacity;
   size_t size;
   char* arr;
+  const size_t capacity_multiplier = 2;
  public:
   String();
 
@@ -33,9 +35,35 @@ class String {
   void ShrinkToFit();
 
   void Swap(String&);
+
+  char& operator[](size_t);
+
+  char operator[](size_t) const;
+
+  char& Front();
+
+  char Front() const;
+
+  char& Back();
+
+  char Back() const;
+
+  bool Empty();
+
+  size_t Size();
+
+  size_t Capacity();
+
+  char* Data();
+
+  std::vector<String> Split(const String&);
+
+
+
+  String& operator+=(String);
 };
 
-size_t Pow(size_t, size_t);
+String operator+(String&, String&);
 
 void Swap(size_t&, size_t&);
 
