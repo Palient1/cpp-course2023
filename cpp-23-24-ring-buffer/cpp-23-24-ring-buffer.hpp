@@ -16,10 +16,7 @@ class RingBuffer {
   size_t Size() const { return size; }
 
   bool Empty() const {
-    if (size != 0) {
-      return false;
-    }
-    return true;
+    return size == 0;
   }
 
   bool TryPush(int element) {
