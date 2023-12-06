@@ -96,7 +96,7 @@ void String::Swap(String& other) {
 
 char& String::operator[](size_t index) { return arr[index]; }
 
-const char& String::operator[](size_t index) const{ return arr[index]; }
+const char& String::operator[](size_t index) const { return arr[index]; }
 
 char& String::Front() { return arr[0]; }
 
