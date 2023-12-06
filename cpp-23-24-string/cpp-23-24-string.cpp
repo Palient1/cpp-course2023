@@ -1,16 +1,21 @@
 #include "cpp-23-24-string.hpp"
 
-String::String(): capacity(0), size(0), arr(nullptr) {}
+String::String() : capacity(0), size(0), arr(nullptr) {}
 
-String::String(size_t sz, char character): capacity(sz), size(sz), arr(new char[capacity]) {
+String::String(size_t sz, char character)
+    : capacity(sz), size(sz), arr(new char[capacity]) {
   std::memset(arr, character, size);
 }
 
-String::String(const char* other): capacity(strlen(other)), size(std::strlen(other)), arr(new char[capacity]) {
+String::String(const char* other)
+    : capacity(strlen(other)),
+      size(std::strlen(other)),
+      arr(new char[capacity]) {
   std::memcpy(arr, other, size);
 }
 
-String::String(const char* other, size_t begin, size_t end): capacity(end - begin), size(capacity), arr(new char[capacity]) {
+String::String(const char* other, size_t begin, size_t end)
+    : capacity(end - begin), size(capacity), arr(new char[capacity]) {
   if (begin == end) {
     *this = String();
     return;
@@ -18,7 +23,8 @@ String::String(const char* other, size_t begin, size_t end): capacity(end - begi
   std::memcpy(arr, other + begin, end - begin);
 }
 
-String::String(const String& other): capacity(other.capacity), size(other.size), arr(new char[capacity]) {
+String::String(const String& other)
+    : capacity(other.capacity), size(other.size), arr(new char[capacity]) {
   std::memcpy(arr, other.arr, size);
 }
 
@@ -28,9 +34,7 @@ String& String::operator=(const String& other) {
   return *this;
 }
 
-String::~String() {
-  delete[] arr;
-}
+String::~String() { delete[] arr; }
 
 void String::Clear() { size = 0; }
 
@@ -90,41 +94,23 @@ void String::Swap(String& other) {
   ::Swap(arr, other.arr);
 }
 
-char& String::operator[](size_t index) {
-  return arr[index];
-}
+char& String::operator[](size_t index) { return arr[index]; }
 
-const char& String::operator[](size_t index) const{
-  return arr[index];
-}
+const char& String::operator[](size_t index) const{ return arr[index]; }
 
-char& String::Front() {
-  return arr[0];
-}
+char& String::Front() { return arr[0]; }
 
-const char& String::Front() const {
-  return arr[0];
-}
+const char& String::Front() const { return arr[0]; }
 
-char& String::Back() {
-  return arr[size - 1];
-}
+char& String::Back() { return arr[size - 1]; }
 
-const char& String::Back() const {
-  return arr[size - 1];
-}
+const char& String::Back() const { return arr[size - 1]; }
 
-bool String::Empty() {
-  return size == 0;
-}
+bool String::Empty() { return size == 0; }
 
-size_t String::Size() {
-  return size;
-}
+size_t String::Size() { return size; }
 
-size_t String::Capacity() {
-  return capacity;
-}
+size_t String::Capacity() { return capacity; }
 
 char* String::Data() {
   this->PushBack('\0');
@@ -161,21 +147,13 @@ bool String::operator<(String other) {
   return false;
 }
 
-bool String::operator<=(String other) {
-  return not(*this > other);
-}
+bool String::operator<=(String other) { return not(*this > other); }
 
-bool String::operator>(String other) {
-  return other < *this;
-}
+bool String::operator>(String other) { return other < *this; }
 
-bool String::operator>=(String other) {
-  return not(*this < other);
-}
+bool String::operator>=(String other) { return not(*this < other); }
 
-bool String::operator!=(String other) {
-  return not(*this == other);
-}
+bool String::operator!=(String other) { return not(*this == other); }
 
 String& String::operator+=(String other) {
   while (capacity < size + other.size) {
