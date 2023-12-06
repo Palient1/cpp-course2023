@@ -117,9 +117,7 @@ size_t String::Size() { return size; }
 
 size_t String::Capacity() { return capacity; }
 
-char* String::Data() const {
-  return arr;
-}
+char* String::Data() const { return arr; }
 
 bool String::operator==(String other) {
   if (size != other.size) {
