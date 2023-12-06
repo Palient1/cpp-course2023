@@ -71,7 +71,7 @@ void String::Resize(size_t new_size) {
 void String::Resize(size_t new_size, char character) {
   size_t old_size = size;
   Resize(new_size);
-  for (int i = 0; i < new_size - old_size; ++i) {
+  for (size_t i = 0; i < new_size - old_size; ++i) {
     arr[old_size + i] = character;
   }
 }
@@ -121,7 +121,7 @@ bool String::operator==(String other) {
   if (size != other.size) {
     return false;
   }
-  for (int i = 0; i < size; ++i) {
+  for (size_t i = 0; i < size; ++i) {
     if (arr[i] != other.arr[i]) {
       return false;
     }
@@ -136,7 +136,7 @@ bool String::operator<(String other) {
   if (size > other.size) {
     return false;
   }
-  for (int i = 0; i < size; ++i) {
+  for (size_t i = 0; i < size; ++i) {
     if (arr[i] > other.arr[i]) {
       return false;
     }
@@ -170,9 +170,9 @@ std::vector<String> String::Split(const String& delim = " ") {
 
   // Finding first indexes of delim
   bool is_delim;
-  for (int i = 0; i < size; i += delim.size) {
+  for (size_t i = 0; i < size; i += delim.size) {
     is_delim = false;
-    for (int j = 0; j < delim.size; ++j) {
+    for (size_t j = 0; j < delim.size; ++j) {
       if (arr[i + j] == delim[j]) {
         is_delim = true;
       } else {
@@ -186,7 +186,7 @@ std::vector<String> String::Split(const String& delim = " ") {
 
   // Push_back substrings
   size_t begin = 0;
-  for (int i = 0; i < indexes.size(); ++i) {
+  for (size_t i = 0; i < indexes.size(); ++i) {
     String temp_string(arr, begin, indexes[i]);
     result.push_back(temp_string);
     begin = indexes[i];
@@ -216,7 +216,7 @@ std::istream& operator>>(std::istream& input, String& string) {
 
 String String::Join(const std::vector<String>& strings) {
   String result = strings[0];
-  for (int i = 1; i < strings.size(); ++i) {
+  for (size_t i = 1; i < strings.size(); ++i) {
     result += strings[i];
   }
   return result;
