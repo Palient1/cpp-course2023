@@ -52,11 +52,11 @@ class String {
 
   const char& Back() const;
 
-  bool Empty();
+  bool Empty() const;
 
-  size_t Size();
+  size_t Size() const;
 
-  size_t Capacity();
+  size_t Capacity() const;
 
   char* Data() const;
 
@@ -72,7 +72,7 @@ class String {
 
   bool operator!=(String) const;
 
-  std::vector<String> Split(const String&);
+  std::vector<String> Split(const String&) const;
 
   String Join(const std::vector<String>&);
 

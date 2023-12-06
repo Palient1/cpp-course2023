@@ -111,11 +111,11 @@ char& String::Back() { return arr[size - 1]; }
 
 const char& String::Back() const { return arr[size - 1]; }
 
-bool String::Empty() { return size == 0; }
+bool String::Empty() const { return size == 0; }
 
-size_t String::Size() { return size; }
+size_t String::Size() const { return size; }
 
-size_t String::Capacity() { return capacity; }
+size_t String::Capacity() const { return capacity; }
 
 char* String::Data() const { return arr; }
 
@@ -154,7 +154,7 @@ String& String::operator+=(String other) {
   return *this;
 }
 
-std::vector<String> String::Split(const String& delim = " ") {
+std::vector<String> String::Split(const String& delim = " ") const {
   std::vector<size_t> indexes;
   std::vector<String> result;
 
