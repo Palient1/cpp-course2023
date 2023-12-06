@@ -10,6 +10,14 @@ String::String(const char* other): capacity(strlen(other)), size(std::strlen(oth
   std::memcpy(arr, other, size);
 }
 
+String::String(const char* other, size_t begin, size_t end): capacity(end - begin), size(capacity), arr(new char[capacity]) {
+  if (begin == end) {
+    *this = String();
+    return;
+  }
+  std::memcpy(arr, other + begin, end - begin);
+}
+
 String::String(const String& other): capacity(other.capacity), size(other.size), arr(new char[capacity]) {
   std::memcpy(arr, other.arr, size);
 }
@@ -27,13 +35,17 @@ String::~String() {
 void String::Clear() { size = 0; }
 
 void String::PushBack(char character) {
+  if (capacity == 0) {
+    capacity = 1;
+    arr = new char[capacity];
+  }
   if (size == capacity) {
     capacity *= capacity_multiplier;
-    size++;
     arr[size] = character;
+    size++;
   } else {
-    size++;
     arr[size] = character;
+    size++;
   }
 }
 
@@ -82,7 +94,7 @@ char& String::operator[](size_t index) {
   return arr[index];
 }
 
-char String::operator[](size_t index) const{
+const char& String::operator[](size_t index) const{
   return arr[index];
 }
 
@@ -90,7 +102,7 @@ char& String::Front() {
   return arr[0];
 }
 
-char String::Front() const {
+const char& String::Front() const {
   return arr[0];
 }
 
@@ -98,7 +110,7 @@ char& String::Back() {
   return arr[size - 1];
 }
 
-char String::Back() const {
+const char& String::Back() const {
   return arr[size - 1];
 }
 
@@ -119,11 +131,51 @@ char* String::Data() {
   return arr;
 }
 
+bool String::operator==(String other) {
+  if (size != other.size) {
+    return false;
+  }
+  for (int i = 0; i < size; ++i) {
+    if (arr[i] != other.arr[i]) {
+      return false;
+    }
+  }
+  return true;
+}
 
+bool String::operator<(String other) {
+  if (size < other.size) {
+    return true;
+  }
+  if (size > other.size) {
+    return false;
+  }
+  for (int i = 0; i < size; ++i) {
+    if (arr[i] > other.arr[i]) {
+      return false;
+    }
+  }
+  if (not(*this == other)) {
+    return true;
+  }
+  return false;
+}
 
+bool String::operator<=(String other) {
+  return not(*this > other);
+}
 
+bool String::operator>(String other) {
+  return other < *this;
+}
 
+bool String::operator>=(String other) {
+  return not(*this < other);
+}
 
+bool String::operator!=(String other) {
+  return not(*this == other);
+}
 
 String& String::operator+=(String other) {
   while (capacity < size + other.size) {
@@ -135,36 +187,66 @@ String& String::operator+=(String other) {
 }
 
 std::vector<String> String::Split(const String& delim = " ") {
-  bool is_delim;
   std::vector<size_t> indexes;
   std::vector<String> result;
 
-  for (int i = 0; i < size; i+=delim.size) {
+  //Finding first indexes of delim
+  bool is_delim;
+  for (int i = 0; i < size; i += delim.size) {
     is_delim = false;
     for (int j = 0; j < delim.size; ++j) {
       if (arr[i + j] == delim[j]) {
         is_delim = true;
-      } else { is_delim = false;}
+      } else {
+        is_delim = false;
+      }
     }
     if (is_delim) {
       indexes.push_back(i);
     }
   }
 
-  for (size_t index: indexes) {
-
+  //Push_back substrings
+  size_t begin = 0;
+  for (int i = 0; i < indexes.size(); ++i) {
+    String temp_string(arr, begin, indexes[i]);
+    result.push_back(temp_string);
+    begin = indexes[i];
   }
 
+  //Check if there is substring after last index
+  if (indexes[indexes.size() - 1] != size) {
+    String temp_string(arr, indexes.size() - 1, size);
+    result.push_back(temp_string);
+  }
   return result;
 }
 
+std::ostream& operator<<(std::ostream& output, String& string) {
+  output << string.Data();
+  return output;
+}
 
+std::istream& operator>>(std::istream& input, String& string) {
+  char character = 'a';
+  while (character > 33) {
+    string.PushBack(character);
+    input >> character;
+  }
+  return input;
+}
 
-
+String String::Join(const std::vector<String>& strings) {
+  String result = strings[0];
+  for (int i = 1; i < strings.size(); ++i) {
+    result += strings[i];
+  }
+  return result;
+}
 
 String operator+(String& first, String& second) {
   String result = first;
-  result+=second;
+  result += second;
   return result;
 }
 
@@ -174,8 +256,8 @@ void Swap(size_t& num1, size_t& num2) {
   num2 = temp;
 }
 
-void Swap(char* arr1, char* arr2) {
-  char* temp = arr1;
-  arr1 = arr2;
-  arr2 = temp;
+void Swap(char* ptr1, char* ptr2) {
+  char* temp = ptr1;
+  ptr1 = ptr2;
+  ptr2 = temp;
 }

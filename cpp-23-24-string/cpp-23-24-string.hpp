@@ -1,6 +1,7 @@
 #pragma once
 #include <cstring>
 #include <vector>
+#include <iostream>
 
 class String {
   size_t capacity;
@@ -13,6 +14,8 @@ class String {
   String(size_t, char);
 
   String(const char*);
+
+  String(const char*, size_t, size_t);
 
   String(const String&);
 
@@ -38,15 +41,15 @@ class String {
 
   char& operator[](size_t);
 
-  char operator[](size_t) const;
+  const char& operator[](size_t) const;
 
   char& Front();
 
-  char Front() const;
+  const char& Front() const;
 
   char& Back();
 
-  char Back() const;
+  const char& Back() const;
 
   bool Empty();
 
@@ -56,12 +59,29 @@ class String {
 
   char* Data();
 
+  bool operator==(String);
+
+  bool operator<(String);
+
+  bool operator<=(String);
+
+  bool operator>(String);
+
+  bool operator>=(String);
+
+  bool operator!=(String);
+
   std::vector<String> Split(const String&);
 
-
+  String Join(const std::vector<String>&);
 
   String& operator+=(String);
+
 };
+
+std::istream& operator>>(std::istream&, String&);
+
+std::ostream& operator<<(std::ostream&, String&);
 
 String operator+(String&, String&);
 
