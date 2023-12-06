@@ -112,7 +112,7 @@ size_t String::Size() { return size; }
 
 size_t String::Capacity() { return capacity; }
 
-char* String::Data() {
+char* String::Data() const{
   this->PushBack('\0');
   return arr;
 }
