@@ -60,17 +60,17 @@ class String {
 
   char* Data() const;
 
-  bool operator==(String);
+  bool operator==(const String) const;
 
-  bool operator<(String);
+  bool operator<(String) const;
 
-  bool operator<=(String);
+  bool operator<=(String) const;
 
-  bool operator>(String);
+  bool operator>(String) const;
 
-  bool operator>=(String);
+  bool operator>=(String) const;
 
-  bool operator!=(String);
+  bool operator!=(String) const;
 
   std::vector<String> Split(const String&);
 

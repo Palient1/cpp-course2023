@@ -119,43 +119,29 @@ size_t String::Capacity() { return capacity; }
 
 char* String::Data() const { return arr; }
 
-bool String::operator==(String other) {
-  if (size != other.size) {
-    return false;
-  }
-  for (size_t i = 0; i < size; ++i) {
-    if (arr[i] != other.arr[i]) {
-      return false;
-    }
-  }
-  return true;
-}
-
-bool String::operator<(String other) {
-  if (size < other.size) {
-    return true;
-  }
-  if (size > other.size) {
-    return false;
-  }
-  for (size_t i = 0; i < size; ++i) {
-    if (arr[i] > other.arr[i]) {
-      return false;
-    }
-  }
-  if (not(*this == other)) {
+bool String::operator==(const String other) const {
+  int result = std::strcmp(arr, other.arr);
+  if (result == 0) {
     return true;
   }
   return false;
 }
 
-bool String::operator<=(String other) { return not(*this > other); }
+bool String::operator<(const String other) const {
+  int result = std::strcmp(arr, other.arr);
+  if (result < 0) {
+    return true;
+  }
+  return false;
+}
 
-bool String::operator>(String other) { return other < *this; }
+bool String::operator<=(const String other) const { return not(*this > other); }
 
-bool String::operator>=(String other) { return not(*this < other); }
+bool String::operator>(const String other) const { return other < *this; }
 
-bool String::operator!=(String other) { return not(*this == other); }
+bool String::operator>=(const String other) const { return not(*this < other); }
+
+bool String::operator!=(const String other) const { return not(*this == other); }
 
 String& String::operator+=(String other) {
   while (capacity < size + other.size) {
