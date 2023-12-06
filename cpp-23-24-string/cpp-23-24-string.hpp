@@ -1,13 +1,14 @@
 #pragma once
 #include <cstring>
-#include <vector>
 #include <iostream>
+#include <vector>
 
 class String {
   size_t capacity;
   size_t size;
   char* arr;
   const size_t capacity_multiplier = 2;
+
  public:
   String();
 
@@ -76,7 +77,6 @@ class String {
   String Join(const std::vector<String>&);
 
   String& operator+=(String);
-
 };
 
 std::istream& operator>>(std::istream&, String&);

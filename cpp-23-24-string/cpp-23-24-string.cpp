@@ -190,7 +190,7 @@ std::vector<String> String::Split(const String& delim = " ") {
   std::vector<size_t> indexes;
   std::vector<String> result;
 
-  //Finding first indexes of delim
+  // Finding first indexes of delim
   bool is_delim;
   for (int i = 0; i < size; i += delim.size) {
     is_delim = false;
@@ -206,7 +206,7 @@ std::vector<String> String::Split(const String& delim = " ") {
     }
   }
 
-  //Push_back substrings
+  // Push_back substrings
   size_t begin = 0;
   for (int i = 0; i < indexes.size(); ++i) {
     String temp_string(arr, begin, indexes[i]);
@@ -214,7 +214,7 @@ std::vector<String> String::Split(const String& delim = " ") {
     begin = indexes[i];
   }
 
-  //Check if there is substring after last index
+  // Check if there is substring after last index
   if (indexes[indexes.size() - 1] != size) {
     String temp_string(arr, indexes.size() - 1, size);
     result.push_back(temp_string);
