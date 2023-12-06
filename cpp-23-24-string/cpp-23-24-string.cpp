@@ -1,31 +1,36 @@
 #include "cpp-23-24-string.hpp"
 
-String::String() : capacity(0), size(0), arr(nullptr) {}
+String::String() : capacity(1), size(0), arr(new char[capacity]) {
+  arr[0] = '\0';
+}
 
 String::String(size_t sz, char character)
-    : capacity(sz), size(sz), arr(new char[capacity]) {
+    : capacity(sz + 1), size(sz), arr(new char[capacity]) {
   std::memset(arr, character, size);
+  arr[size] = '\0';
 }
 
 String::String(const char* other)
-    : capacity(strlen(other)),
+    : capacity(strlen(other) + 1),
       size(std::strlen(other)),
       arr(new char[capacity]) {
   std::memcpy(arr, other, size);
+  arr[size] = '\0';
 }
 
 String::String(const char* other, size_t begin, size_t end)
-    : capacity(end - begin), size(capacity), arr(new char[capacity]) {
+    : capacity(end - begin + 1), size(capacity), arr(new char[capacity]) {
   if (begin == end) {
     *this = String();
     return;
   }
   std::memcpy(arr, other + begin, end - begin);
+  arr[size] = '\0';
 }
 
 String::String(const String& other)
     : capacity(other.capacity), size(other.size), arr(new char[capacity]) {
-  std::memcpy(arr, other.arr, size);
+  std::memcpy(arr, other.arr, size + 1);
 }
 
 String& String::operator=(const String& other) {
@@ -112,8 +117,7 @@ size_t String::Size() { return size; }
 
 size_t String::Capacity() { return capacity; }
 
-char* String::Data() const{
-  this->PushBack('\0');
+char* String::Data() const {
   return arr;
 }
 
