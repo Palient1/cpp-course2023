@@ -77,6 +77,8 @@ class String {
   String Join(const std::vector<String>&);
 
   String& operator+=(String);
+
+  String& operator*(size_t);
 };
 
 std::istream& operator>>(std::istream&, String&);

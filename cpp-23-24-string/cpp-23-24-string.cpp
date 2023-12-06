@@ -230,6 +230,13 @@ String operator+(String& first, String& second) {
   return result;
 }
 
+String& String::operator*(size_t multiplier) {
+  for (size_t i = 0; i < multiplier; ++i) {
+    *this += *this;
+  }
+  return *this;
+}
+
 void Swap(size_t& num1, size_t& num2) {
   size_t temp = num1;
   num1 = num2;
