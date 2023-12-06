@@ -81,7 +81,7 @@ class String {
   String& operator*(size_t);
 };
 
-std::istream& operator>>(std::istream&, String&);
+std::istream& operator>>(std::istream&, const String&);
 
 std::ostream& operator<<(std::ostream&, String&);
 

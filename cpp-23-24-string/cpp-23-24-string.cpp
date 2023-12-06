@@ -190,7 +190,7 @@ std::vector<String> String::Split(const String& delim = " ") const {
   return result;
 }
 
-std::ostream& operator<<(std::ostream& output, String& string) {
+std::ostream& operator<<(std::ostream& output, const String& string) {
   output << string.Data();
   return output;
 }
