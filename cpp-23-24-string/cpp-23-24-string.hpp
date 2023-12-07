@@ -81,11 +81,11 @@ class String {
   String& operator*(size_t);
 };
 
-std::istream& operator>>(std::istream&, const String&);
+std::istream& operator>>(std::istream&, String&);
 
-std::ostream& operator<<(std::ostream&, String&);
+std::ostream& operator<<(std::ostream&, const String&);
 
-String operator+(String&, String&);
+String operator+(const String&, const String&);
 
 void Swap(size_t&, size_t&);
 

@@ -212,7 +212,7 @@ String String::Join(const std::vector<String>& strings) {
   return result;
 }
 
-String operator+(String& first, String& second) {
+String operator+(const String& first, const String& second) {
   String result = first;
   result += second;
   return result;
