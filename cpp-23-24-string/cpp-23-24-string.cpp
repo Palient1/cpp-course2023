@@ -85,12 +85,12 @@ void String::Resize(size_t new_size, char character) {
 
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity) {
-    capacity = new_cap;
     char* temp = arr;
     arr = new char[new_cap];
     memcpy(arr, temp, size);
     delete[] temp;
   }
+  capacity = new_cap;
 }
 
 void String::ShrinkToFit() {
