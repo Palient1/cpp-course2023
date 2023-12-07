@@ -256,7 +256,7 @@ void Swap(size_t& num1, size_t& num2) {
   num2 = temp;
 }
 
-void Swap(char* ptr1, char* ptr2) {
+void Swap(char*& ptr1, char*& ptr2) {
   char* temp = ptr1;
   ptr1 = ptr2;
   ptr2 = temp;

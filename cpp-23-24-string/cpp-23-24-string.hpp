@@ -91,4 +91,4 @@ String operator+(const String&, const String&);
 
 void Swap(size_t&, size_t&);
 
-void Swap(char*, char*);
+void Swap(char*&, char*&);
