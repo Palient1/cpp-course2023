@@ -76,8 +76,10 @@ void String::Resize(size_t new_size) {
 void String::Resize(size_t new_size, char character) {
   size_t old_size = size;
   Resize(new_size);
-  for (size_t i = 0; i < new_size - old_size; ++i) {
-    arr[old_size + i] = character;
+  if (new_size > old_size) {
+    for (size_t i = 0; i < new_size - old_size; ++i) {
+      arr[old_size + i] = character;
+    }
   }
 }
 
