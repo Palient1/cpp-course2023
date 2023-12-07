@@ -46,6 +46,7 @@ void String::Clear() { size = 0; }
 void String::PushBack(char character) {
   if (size == capacity) {
     capacity *= capacity_multiplier;
+    this->Reserve(capacity);
     arr[size] = character;
     size++;
   } else {
@@ -83,8 +84,10 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity) {
     capacity = new_cap;
-    delete[] arr;
+    char* temp = arr;
     arr = new char[new_cap];
+    memcpy(arr, temp, size);
+    delete[] temp;
   }
 }
 
