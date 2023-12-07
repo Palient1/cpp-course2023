@@ -218,11 +218,12 @@ String operator+(const String& first, const String& second) {
   return result;
 }
 
-String& String::operator*(size_t multiplier) {
+String operator*(const String& string, const size_t multiplier) {
+  String result(string);
   for (size_t i = 0; i < multiplier; ++i) {
-    *this += *this;
+    result += string;
   }
-  return *this;
+  return result;
 }
 
 void Swap(size_t& num1, size_t& num2) {
