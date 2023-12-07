@@ -84,6 +84,9 @@ void String::Resize(size_t new_size, char character) {
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity) {
     capacity = new_cap;
+    delete[] arr;
+    char* new_arr = new char[new_cap];
+    arr = new_arr;
   }
 }
 
