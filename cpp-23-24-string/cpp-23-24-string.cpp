@@ -89,8 +89,8 @@ void String::Reserve(size_t new_cap) {
     arr = new char[new_cap];
     memcpy(arr, temp, size);
     delete[] temp;
+    capacity = new_cap;
   }
-  capacity = new_cap;
 }
 
 void String::ShrinkToFit() {
