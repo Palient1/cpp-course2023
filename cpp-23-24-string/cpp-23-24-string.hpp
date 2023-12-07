@@ -76,7 +76,9 @@ class String {
 
   String Join(const std::vector<String>&);
 
-  String& operator+=(String);
+  String& operator+=(const String);
+
+  String& operator*=(const size_t);
 };
 
 String operator*(const String&, const size_t);

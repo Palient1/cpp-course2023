@@ -145,12 +145,31 @@ bool String::operator!=(const String other) const {
   return not(*this == other);
 }
 
-String& String::operator+=(String other) {
+String& String::operator+=(const String other) {
+  bool cap_is_enough = true;
   while (capacity < size + other.size) {
     capacity *= capacity_multiplier;
+    cap_is_enough = false;
+  }
+  if (!cap_is_enough) {
+    arr = new char[capacity];
   }
   memcpy(arr + size, other.arr, other.size);
   size += other.size;
+  return *this;
+}
+String& String::operator*=(const size_t multiplier) {
+  bool cap_is_enough = true;
+  while (capacity < size * multiplier) {
+    capacity *= capacity_multiplier;
+    cap_is_enough = false;
+  }
+  if (!cap_is_enough) {
+    arr = new char[capacity];
+  }
+  for (size_t i = 1; i < multiplier; ++i) {
+    memcpy(arr + i * size, arr, size);
+  }
   return *this;
 }
 
@@ -220,7 +239,7 @@ String operator+(const String& first, const String& second) {
 
 String operator*(const String& string, const size_t multiplier) {
   String result(string);
-  for (size_t i = 0; i < multiplier; ++i) {
+  for (size_t i = 1; i < multiplier; ++i) {
     result += string;
   }
   return result;
