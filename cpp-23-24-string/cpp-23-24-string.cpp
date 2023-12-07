@@ -67,9 +67,9 @@ void String::PopBack() {
 void String::Resize(size_t new_size) {
   if (new_size > capacity) {
     char* temp = arr;
-    delete[] arr;
     arr = new char[new_size];
     memcpy(arr, temp, size);
+    delete[] temp;
   }
   size = new_size;
 }
