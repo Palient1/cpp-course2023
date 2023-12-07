@@ -45,8 +45,10 @@ void String::Clear() { size = 0; }
 
 void String::PushBack(char character) {
   if (size == capacity) {
-    capacity *= capacity_multiplier;
-    this->Reserve(capacity);
+    size_t new_cap = capacity;
+    new_cap *= capacity_multiplier;
+    this->Reserve(new_cap);
+    capacity = new_cap;
     arr[size] = character;
     size++;
   } else {
