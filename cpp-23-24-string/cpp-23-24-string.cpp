@@ -173,7 +173,7 @@ String& String::operator*=(const size_t multiplier) {
   return *this;
 }
 
-std::vector<String> String::Split(const String& delim = " ") const {
+std::vector<String> String::Split(const String& delim) const {
   std::vector<size_t> indexes;
   std::vector<String> result;
 

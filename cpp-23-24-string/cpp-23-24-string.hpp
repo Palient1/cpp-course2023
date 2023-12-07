@@ -72,7 +72,7 @@ class String {
 
   bool operator!=(String) const;
 
-  std::vector<String> Split(const String&) const;
+  std::vector<String> Split(const String& delim = " ") const;
 
   String Join(const std::vector<String>&);
 
