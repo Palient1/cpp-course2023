@@ -1,25 +1,25 @@
 #include "cpp-23-24-string.hpp"
 
-String::String() : capacity(1), size(0), arr(new char[capacity]) {
+String::String() : capacity(0), size(0), arr(new char[capacity + 1]) {
   arr[0] = '\0';
 }
 
 String::String(size_t sz, char character)
-    : capacity(sz + 1), size(sz), arr(new char[capacity]) {
+    : capacity(sz), size(sz), arr(new char[capacity + 1]) {
   std::memset(arr, character, size);
   arr[size] = '\0';
 }
 
 String::String(const char* other)
-    : capacity(strlen(other) + 1),
+    : capacity(strlen(other)),
       size(std::strlen(other)),
-      arr(new char[capacity]) {
+      arr(new char[capacity + 1]) {
   std::memcpy(arr, other, size);
   arr[size] = '\0';
 }
 
 String::String(const char* other, size_t begin, size_t end)
-    : capacity(end - begin + 1), size(capacity), arr(new char[capacity]) {
+    : capacity(end - begin), size(capacity), arr(new char[capacity + 1]) {
   if (begin == end) {
     *this = String();
     return;
