@@ -92,8 +92,8 @@ void String::Resize(size_t new_size, char character) {
 
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity) {
+    this->MemoryRelocation(new_cap);
     capacity = new_cap;
-    this->MemoryRelocation(capacity);
   }
 }
 
