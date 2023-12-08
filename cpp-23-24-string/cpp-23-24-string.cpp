@@ -161,7 +161,7 @@ String& String::operator+=(const String other) {
 String& String::operator*=(const size_t multiplier) {
   if (capacity < size * multiplier) {
     capacity = size * multiplier;
-    this->Reserve(capacity);
+    this->MemoryRelocation(capacity);
   }
   for (size_t i = 1; i < multiplier; ++i) {
     memcpy(arr + i * size, arr, size);
