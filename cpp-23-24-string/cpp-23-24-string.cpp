@@ -42,18 +42,24 @@ String& String::operator=(const String& other) {
 
 String::~String() { delete[] arr; }
 
-void String::Clear() { size = 0; }
+void String::Clear() {
+  size = 0;
+  arr[size] = '\0';
+}
 
 void String::PushBack(char character) {
   if (size == capacity) {
-    size++;
-    if (capacity < size) {
+    if (capacity == 0) {
+      size++;
       capacity++;
       char* temp = arr;
       arr = new char[capacity + 1];
       arr[size] = '\0';
+      arr[0] = character;
       delete[] temp;
+      return;
     }
+    size++;
     size_t new_cap = capacity;
     new_cap *= capacity_multiplier;
     this->Reserve(new_cap);
@@ -241,7 +247,7 @@ std::ostream& operator<<(std::ostream& output, const String& string) {
 
 std::istream& operator>>(std::istream& input, String& string) {
   char character;
-  string.Resize(0);
+  string.Clear();
   while (input >> character) {
     string.PushBack(character);
   }
