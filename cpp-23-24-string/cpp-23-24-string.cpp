@@ -207,7 +207,10 @@ String& String::operator*=(const size_t multiplier) {
 std::vector<String> String::Split(const String& delim) const {
   std::vector<size_t> indexes;
   std::vector<String> result;
-
+  if (*this == delim) {
+    result.emplace_back(String());
+    return result;
+  }
   // Finding first indexes of delim
   bool is_delim;
   for (size_t i = 0; i < size; i += delim.size) {
