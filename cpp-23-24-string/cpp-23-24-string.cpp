@@ -95,7 +95,11 @@ void String::Reserve(size_t new_cap) {
 
 void String::ShrinkToFit() {
   if (capacity > size) {
-    capacity = size;
+      char* temp = arr;
+      arr = new char[size];
+      memcpy(arr, temp, size);
+      delete[] temp;
+      capacity = size;
   }
 }
 
@@ -152,26 +156,24 @@ bool String::operator!=(const String other) const {
 }
 
 String& String::operator+=(const String other) {
-  bool cap_is_enough = true;
-  while (capacity < size + other.size) {
-    capacity *= capacity_multiplier;
-    cap_is_enough = false;
-  }
-  if (!cap_is_enough) {
-    arr = new char[capacity];
+  if (capacity < size + other.size) {
+    char* temp = arr;
+    arr = new char[size + other.size];
+    memcpy(arr, temp, size);
+    delete[] temp;
+    capacity = size + other.size;
   }
   memcpy(arr + size, other.arr, other.size);
   size += other.size;
   return *this;
 }
 String& String::operator*=(const size_t multiplier) {
-  bool cap_is_enough = true;
-  while (capacity < size * multiplier) {
-    capacity *= capacity_multiplier;
-    cap_is_enough = false;
-  }
-  if (!cap_is_enough) {
-    arr = new char[capacity];
+  if (capacity < size * multiplier) {
+    char* temp = arr;
+    arr = new char[size * multiplier];
+    memcpy(arr, temp, size);
+    delete[] temp;
+    capacity = size * multiplier;
   }
   for (size_t i = 1; i < multiplier; ++i) {
     memcpy(arr + i * size, arr, size);
