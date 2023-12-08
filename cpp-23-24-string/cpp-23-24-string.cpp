@@ -150,7 +150,7 @@ bool String::operator!=(const String other) const { return !(*this == other); }
 String& String::operator+=(const String other) {
   if (capacity < size + other.size) {
     capacity = size + other.size;
-    this->Reserve(capacity);
+    this->MemoryRelocation(capacity);
   }
   memcpy(arr + size, other.arr, other.size);
   size += other.size;
