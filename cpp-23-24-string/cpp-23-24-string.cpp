@@ -235,7 +235,11 @@ std::istream& operator>>(std::istream& input, String& string) {
 }
 
 String String::Join(const std::vector<String>& strings) {
-  String result = strings[0];
+  String result;
+  if (strings.empty()) {
+    return result;
+  }
+  result = strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
     result += *this;
     result += strings[i];
