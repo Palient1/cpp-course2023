@@ -143,9 +143,7 @@ bool String::operator>(const String other) const { return other < *this; }
 
 bool String::operator>=(const String other) const { return !(*this < other); }
 
-bool String::operator!=(const String other) const {
-  return !(*this == other);
-}
+bool String::operator!=(const String other) const { return !(*this == other); }
 
 String& String::operator+=(const String other) {
   if (capacity < size + other.size) {
