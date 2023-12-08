@@ -229,7 +229,7 @@ std::vector<String> String::Split(const String& delim) const {
   for (size_t i = 0; i < indexes.size(); ++i) {
     String temp_string(arr, begin, indexes[i]);
     result.push_back(temp_string);
-    begin = indexes[i];
+    begin = indexes[i] + 1;
   }
 
   // Check if there is substring after last index
