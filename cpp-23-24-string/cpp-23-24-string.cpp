@@ -50,7 +50,7 @@ void String::PushBack(char character) {
     arr = new char[capacity];
     delete[] temp;
     arr[0] = character;
-    size++;
+    size = 1;
   }
   if (size == capacity) {
     size_t new_cap = capacity;
