@@ -45,8 +45,10 @@ void String::Clear() { size = 0; }
 
 void String::PushBack(char character) {
   if (capacity == 0) {
-    arr = new char[1];
     capacity = 1;
+    char* temp = arr;
+    arr = new char[capacity];
+    delete[] temp;
     arr[0] = character;
     size++;
   }
