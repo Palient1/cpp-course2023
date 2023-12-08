@@ -270,9 +270,7 @@ String operator+(const String& first, const String& second) {
 
 String operator*(const String& string, const size_t multiplier) {
   String result(string);
-  for (size_t i = 1; i < multiplier; ++i) {
-    result += string;
-  }
+  result *= multiplier;
   return result;
 }
 
