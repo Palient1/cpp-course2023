@@ -99,7 +99,7 @@ void String::Reserve(size_t new_cap) {
 
 void String::ShrinkToFit() {
   if (capacity > size) {
-    this->MemoryRelocation(size);
+    capacity = size;
   }
 }
 
