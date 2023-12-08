@@ -47,16 +47,18 @@ void String::Clear() {
 void String::PushBack(char character) {
   if (size == capacity) {
     if (capacity == 0) {
-      size++;
       capacity++;
       this->MemoryRelocation(capacity);
-      arr[0] = character;
+      arr[size] = character;
+      size++;
+      arr[size] = '\0';
       return;
     }
     capacity *= capacity_multiplier;
-    this->Reserve(capacity);
+    this->MemoryRelocation(capacity);
     arr[size] = character;
     size++;
+    arr[size] = '\0';
   } else {
     arr[size] = character;
     size++;
