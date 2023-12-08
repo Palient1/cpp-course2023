@@ -29,7 +29,7 @@ String::String(const char* other, size_t begin, size_t end)
 }
 
 String::String(const String& other)
-    : capacity(other.capacity), size(other.size), arr(new char[capacity]) {
+    : capacity(other.capacity), size(other.size), arr(new char[capacity + 1]) {
   std::memcpy(arr, other.arr, size + 1);
 }
 
