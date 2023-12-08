@@ -44,21 +44,16 @@ String::~String() { delete[] arr; }
 void String::Clear() { size = 0; }
 
 void String::PushBack(char character) {
-  if (capacity == 0) {
-    capacity = 1;
-    char* temp = arr;
-    arr = new char[capacity];
-    delete[] temp;
-    arr[0] = character;
-    size = 1;
-  }
   if (size == capacity) {
+    size++;
+    if (capacity < size) {
+      capacity++;
+    }
     size_t new_cap = capacity;
     new_cap *= capacity_multiplier;
     this->Reserve(new_cap);
     capacity = new_cap;
-    arr[size] = character;
-    size++;
+    arr[size - 1] = character;
   } else {
     arr[size] = character;
     size++;
