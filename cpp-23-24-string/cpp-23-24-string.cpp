@@ -14,8 +14,7 @@ String::String(const char* other)
     : capacity(strlen(other)),
       size(std::strlen(other)),
       arr(new char[capacity + 1]) {
-  std::memcpy(arr, other, size);
-  arr[size] = '\0';
+  StringCopy(arr, other, size);
 }
 
 String::String(const char* other, size_t begin, size_t end)
@@ -24,14 +23,12 @@ String::String(const char* other, size_t begin, size_t end)
     *this = String();
     return;
   }
-  std::memcpy(arr, other + begin, size);
-  arr[size] = '\0';
+  StringCopy(arr, other + begin, size);
 }
 
 String::String(const String& other)
     : capacity(other.capacity), size(other.size), arr(new char[capacity + 1]) {
-  std::memcpy(arr, other.arr, size);
-  arr[size] = '\0';
+  StringCopy(arr, other.arr, size);
 }
 
 String& String::operator=(const String& other) {
@@ -52,19 +49,14 @@ void String::PushBack(char character) {
     if (capacity == 0) {
       size++;
       capacity++;
-      char* temp = arr;
-      arr = new char[capacity + 1];
-      arr[size] = '\0';
+      this->MemoryRelocation(capacity);
       arr[0] = character;
-      delete[] temp;
       return;
     }
+    capacity *= capacity_multiplier;
+    this->Reserve(capacity);
+    arr[size] = character;
     size++;
-    size_t new_cap = capacity;
-    new_cap *= capacity_multiplier;
-    this->Reserve(new_cap);
-    capacity = new_cap;
-    arr[size - 1] = character;
   } else {
     arr[size] = character;
     size++;
@@ -81,10 +73,7 @@ void String::PopBack() {
 
 void String::Resize(size_t new_size) {
   if (new_size > capacity) {
-    char* temp = arr;
-    arr = new char[new_size + 1];
-    memcpy(arr, temp, size);
-    delete[] temp;
+    this->Reserve(new_size);
   }
   size = new_size;
   arr[size] = '\0';
@@ -103,23 +92,14 @@ void String::Resize(size_t new_size, char character) {
 
 void String::Reserve(size_t new_cap) {
   if (new_cap > capacity) {
-    char* temp = arr;
-    arr = new char[new_cap + 1];
-    memcpy(arr, temp, size);
-    arr[size] = '\0';
-    delete[] temp;
     capacity = new_cap;
+    this->MemoryRelocation(capacity);
   }
 }
 
 void String::ShrinkToFit() {
   if (capacity > size) {
-    char* temp = arr;
-    arr = new char[size + 1];
-    memcpy(arr, temp, size);
-    delete[] temp;
-    capacity = size;
-    arr[size] = '\0';
+    this->MemoryRelocation(size);
   }
 }
 
@@ -150,51 +130,38 @@ size_t String::Capacity() const { return capacity; }
 const char* String::Data() const { return arr; }
 
 bool String::operator==(const String other) const {
-  int result = std::strcmp(arr, other.arr);
-  if (result == 0) {
-    return true;
-  }
-  return false;
+  return std::strcmp(arr, other.arr) == 0;
 }
 
 bool String::operator<(const String other) const {
-  int result = std::strcmp(arr, other.arr);
-  if (result < 0) {
-    return true;
-  }
-  return false;
+  return std::strcmp(arr, other.arr) < 0;
 }
 
-bool String::operator<=(const String other) const { return not(*this > other); }
+bool String::operator<=(const String other) const { return !(*this > other); }
 
 bool String::operator>(const String other) const { return other < *this; }
 
-bool String::operator>=(const String other) const { return not(*this < other); }
+bool String::operator>=(const String other) const { return !(*this < other); }
 
 bool String::operator!=(const String other) const {
-  return not(*this == other);
+  return !(*this == other);
 }
 
 String& String::operator+=(const String other) {
   if (capacity < size + other.size) {
-    char* temp = arr;
-    arr = new char[size + other.size + 1];
-    memcpy(arr, temp, size);
-    delete[] temp;
     capacity = size + other.size;
+    this->Reserve(capacity);
   }
   memcpy(arr + size, other.arr, other.size);
   size += other.size;
   arr[size] = '\0';
   return *this;
 }
+
 String& String::operator*=(const size_t multiplier) {
   if (capacity < size * multiplier) {
-    char* temp = arr;
-    arr = new char[size * multiplier + 1];
-    memcpy(arr, temp, size);
-    delete[] temp;
     capacity = size * multiplier;
+    this->Reserve(capacity);
   }
   for (size_t i = 1; i < multiplier; ++i) {
     memcpy(arr + i * size, arr, size);
@@ -215,8 +182,11 @@ std::vector<String> String::Split(const String& delim) const {
   }
   // Finding first indexes of delim
   bool is_delim;
-  for (size_t i = 0; i < size; i += 1) {
+  for (size_t i = 0; i < size; ++i) {
     is_delim = false;
+    if (arr[i] != delim[0]) {
+      continue;
+    }
     for (size_t j = 0; j < delim.size; ++j) {
       if (arr[i + j] == delim[j]) {
         is_delim = true;
@@ -234,14 +204,14 @@ std::vector<String> String::Split(const String& delim) const {
   // Push_back substrings
   size_t begin = 0;
   for (size_t i = 0; i < indexes.size(); ++i) {
-    String temp_string(arr, begin, indexes[i]);
+    String temp_string(arr, begin, indexes[i]-1);
     result.push_back(temp_string);
     begin = indexes[i] + delim.size;
   }
 
   // Check if there is substring after last index
   if (!indexes.empty() && indexes[indexes.size() - 1] != size) {
-    String temp_string(arr, indexes[indexes.size() - 1] + 1, size);
+    String temp_string(arr, indexes[indexes.size() - 1] + delim.size, size-1);
     result.push_back(temp_string);
   }
   if (result.empty()) {
@@ -295,4 +265,17 @@ void Swap(char*& ptr1, char*& ptr2) {
   char* temp = ptr1;
   ptr1 = ptr2;
   ptr2 = temp;
+}
+
+void StringCopy(char* array, const char* other, size_t size) {
+  memcpy(array, other, size);
+  array[size] = '\0';
+}
+
+void String::MemoryRelocation(size_t new_capacity) {
+  char* temp = arr;
+  arr = new char[new_capacity + 1];
+  memcpy(arr, temp, size);
+  delete[] temp;
+  arr[size] = '\0';
 }
