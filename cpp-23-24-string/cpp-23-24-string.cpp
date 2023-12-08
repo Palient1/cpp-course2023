@@ -141,9 +141,7 @@ size_t String::Size() const { return size; }
 
 size_t String::Capacity() const { return capacity; }
 
-const char* String::Data() const {
-  return arr;
-}
+const char* String::Data() const { return arr; }
 
 bool String::operator==(const String other) const {
   int result = std::strcmp(arr, other.arr);
