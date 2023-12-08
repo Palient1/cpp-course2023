@@ -233,9 +233,12 @@ std::vector<String> String::Split(const String& delim) const {
   }
 
   // Check if there is substring after last index
-  if (indexes[indexes.size() - 1] != size) {
+  if (!indexes.empty() && indexes[indexes.size() - 1] != size) {
     String temp_string(arr, indexes[indexes.size() - 1] + 1, size);
     result.push_back(temp_string);
+  }
+  if (result.empty()) {
+    result.push_back(*this);
   }
   return result;
 }
