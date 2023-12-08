@@ -44,6 +44,12 @@ String::~String() { delete[] arr; }
 void String::Clear() { size = 0; }
 
 void String::PushBack(char character) {
+  if (capacity == 0) {
+    arr = new char[1];
+    capacity = 1;
+    arr[0] = character;
+    size++;
+  }
   if (size == capacity) {
     size_t new_cap = capacity;
     new_cap *= capacity_multiplier;
