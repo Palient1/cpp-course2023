@@ -227,6 +227,7 @@ std::ostream& operator<<(std::ostream& output, const String& string) {
 
 std::istream& operator>>(std::istream& input, String& string) {
   char character;
+  string.Resize(0);
   while (input >> character) {
     string.PushBack(character);
   }
