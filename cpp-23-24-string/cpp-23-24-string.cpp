@@ -208,12 +208,14 @@ std::vector<String> String::Split(const String& delim) const {
   std::vector<size_t> indexes;
   std::vector<String> result;
   if (*this == delim) {
-    result.emplace_back(String());
+    String empty;
+    result.emplace_back(empty);
+    result.emplace_back(empty);
     return result;
   }
   // Finding first indexes of delim
   bool is_delim;
-  for (size_t i = 0; i < size; i += delim.size) {
+  for (size_t i = 0; i < size; i += 1) {
     is_delim = false;
     for (size_t j = 0; j < delim.size; ++j) {
       if (arr[i + j] == delim[j]) {
@@ -224,6 +226,7 @@ std::vector<String> String::Split(const String& delim) const {
     }
     if (is_delim) {
       indexes.push_back(i);
+      i += delim.size - 1;
     }
   }
 
@@ -263,6 +266,7 @@ std::istream& operator>>(std::istream& input, String& string) {
 String String::Join(const std::vector<String>& strings) {
   String result = strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
+    result += *this;
     result += strings[i];
   }
   return result;
