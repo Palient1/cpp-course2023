@@ -204,14 +204,14 @@ std::vector<String> String::Split(const String& delim) const {
   // Push_back substrings
   size_t begin = 0;
   for (size_t i = 0; i < indexes.size(); ++i) {
-    String temp_string(arr, begin, indexes[i]-1);
+    String temp_string(arr, begin, indexes[i] - 1);
     result.push_back(temp_string);
     begin = indexes[i] + delim.size;
   }
 
   // Check if there is substring after last index
   if (!indexes.empty() && indexes[indexes.size() - 1] != size) {
-    String temp_string(arr, indexes[indexes.size() - 1] + delim.size, size-1);
+    String temp_string(arr, indexes[indexes.size() - 1] + delim.size, size - 1);
     result.push_back(temp_string);
   }
   if (result.empty()) {
