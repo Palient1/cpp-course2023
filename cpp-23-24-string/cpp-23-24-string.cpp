@@ -192,7 +192,7 @@ std::vector<String> String::Split(const String& delim) const {
 
   // Push_back substrings
   size_t begin = 0;
-  for (size_t index: indexes) {
+  for (size_t index : indexes) {
     String temp_string(arr, begin, index);
     result.push_back(temp_string);
     begin = index + delim.size;
@@ -223,9 +223,9 @@ std::istream& operator>>(std::istream& input, String& string) {
   return input;
 }
 
-String String::Join(const std::vector<String>& strings) const{
+String String::Join(const std::vector<String>& strings) const {
   size_t new_cap = size * (strings.size() - 1);
-  for (const String& element: strings) {
+  for (const String& element : strings) {
     new_cap += element.Size();
   }
   String result(new_cap);
