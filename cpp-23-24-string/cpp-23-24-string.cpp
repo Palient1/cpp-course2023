@@ -51,7 +51,7 @@ void String::PushBack(char character) {
   if (size == capacity && size != 0) {
     this->Reserve(capacity * capacity_multiplier);
   }
-  this->Resize(size++);
+  this->Resize(++size);
   arr[size - 1] = character;
 }
 
