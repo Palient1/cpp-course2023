@@ -224,15 +224,16 @@ std::istream& operator>>(std::istream& input, String& string) {
 }
 
 String String::Join(const std::vector<String>& strings) const {
+  String result;
   size_t new_cap = size * (strings.size() - 1);
   for (const String& element : strings) {
     new_cap += element.Size();
   }
-  String result(new_cap);
   if (strings.empty()) {
     return result;
   }
-  result += strings[0];
+  result.Reserve(new_cap);
+  result = strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
     result += *this;
     result += strings[i];
