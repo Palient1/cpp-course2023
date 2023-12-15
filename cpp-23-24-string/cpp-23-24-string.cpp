@@ -31,6 +31,9 @@ String::String(const String& other)
   StringCopy(arr, other.arr, size);
 }
 
+String::String(const size_t cap)
+    : capacity(cap), size(0), arr(new char[capacity + 1]) {}
+
 String& String::operator=(const String& other) {
   String copy = other;
   Swap(copy);
@@ -45,25 +48,11 @@ void String::Clear() {
 }
 
 void String::PushBack(char character) {
-  if (size == capacity) {
-    if (capacity == 0) {
-      capacity++;
-      this->MemoryRelocation(capacity);
-      arr[size] = character;
-      size++;
-      arr[size] = '\0';
-      return;
-    }
-    capacity *= capacity_multiplier;
-    this->MemoryRelocation(capacity);
-    arr[size] = character;
-    size++;
-    arr[size] = '\0';
-  } else {
-    arr[size] = character;
-    size++;
-    arr[size] = '\0';
+  if (size == capacity && size != 0) {
+    this->Reserve(capacity * capacity_multiplier);
   }
+  this->Resize(size++);
+  arr[size - 1] = character;
 }
 
 void String::PopBack() {
@@ -131,23 +120,23 @@ size_t String::Capacity() const { return capacity; }
 
 const char* String::Data() const { return arr; }
 
-bool String::operator==(const String other) const {
+bool String::operator==(const String& other) const {
   return std::strcmp(arr, other.arr) == 0;
 }
 
-bool String::operator<(const String other) const {
+bool String::operator<(const String& other) const {
   return std::strcmp(arr, other.arr) < 0;
 }
 
-bool String::operator<=(const String other) const { return !(*this > other); }
+bool String::operator<=(const String& other) const { return !(*this > other); }
 
-bool String::operator>(const String other) const { return other < *this; }
+bool String::operator>(const String& other) const { return other < *this; }
 
-bool String::operator>=(const String other) const { return !(*this < other); }
+bool String::operator>=(const String& other) const { return !(*this < other); }
 
-bool String::operator!=(const String other) const { return !(*this == other); }
+bool String::operator!=(const String& other) const { return !(*this == other); }
 
-String& String::operator+=(const String other) {
+String& String::operator+=(const String& other) {
   if (capacity < size + other.size) {
     capacity = size + other.size;
     this->MemoryRelocation(capacity);
@@ -203,10 +192,10 @@ std::vector<String> String::Split(const String& delim) const {
 
   // Push_back substrings
   size_t begin = 0;
-  for (size_t i = 0; i < indexes.size(); ++i) {
-    String temp_string(arr, begin, indexes[i]);
+  for (size_t index: indexes) {
+    String temp_string(arr, begin, index);
     result.push_back(temp_string);
-    begin = indexes[i] + delim.size;
+    begin = index + delim.size;
   }
 
   // Check if there is substring after last index
@@ -234,8 +223,12 @@ std::istream& operator>>(std::istream& input, String& string) {
   return input;
 }
 
-String String::Join(const std::vector<String>& strings) {
-  String result;
+String String::Join(const std::vector<String>& strings) const{
+  size_t new_cap = size * (strings.size() - 1);
+  for (const String& element: strings) {
+    new_cap += element.Size();
+  }
+  String result(new_cap);
   if (strings.empty()) {
     return result;
   }

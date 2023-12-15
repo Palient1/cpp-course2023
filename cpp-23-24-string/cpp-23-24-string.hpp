@@ -16,6 +16,7 @@ class String {
   String(const char*);
   String(const char*, size_t, size_t);
   String(const String&);
+  String(const size_t);
   ~String();
 
   String& operator=(const String&);
@@ -51,18 +52,18 @@ class String {
 
   const char* Data() const;
 
-  bool operator==(const String) const;
-  bool operator<(String) const;
-  bool operator<=(String) const;
-  bool operator>(String) const;
-  bool operator>=(String) const;
-  bool operator!=(String) const;
+  bool operator==(const String&) const;
+  bool operator<(const String&) const;
+  bool operator<=(const String&) const;
+  bool operator>(const String&) const;
+  bool operator>=(const String&) const;
+  bool operator!=(const String&) const;
 
   std::vector<String> Split(const String& delim = " ") const;
 
-  String Join(const std::vector<String>&);
+  String Join(const std::vector<String>&) const;
 
-  String& operator+=(const String);
+  String& operator+=(const String&);
 
   String& operator*=(const size_t);
 
