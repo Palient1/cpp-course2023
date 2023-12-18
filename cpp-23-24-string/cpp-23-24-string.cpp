@@ -233,7 +233,7 @@ String String::Join(const std::vector<String>& strings) const {
     return result;
   }
   result.Reserve(new_cap);
-  result = strings[0];
+  result += strings[0];
   for (size_t i = 1; i < strings.size(); ++i) {
     result += *this;
     result += strings[i];
