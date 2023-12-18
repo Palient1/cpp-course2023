@@ -1,0 +1,279 @@
+#include "cpp-23-24-string.hpp"
+
+String::String() : capacity(0), size(0), arr(new char[capacity + 1]) {
+  arr[0] = '\0';
+}
+
+String::String(size_t sz, char character)
+    : capacity(sz), size(sz), arr(new char[capacity + 1]) {
+  std::memset(arr, character, size);
+  arr[size] = '\0';
+}
+
+String::String(const char* other)
+    : capacity(strlen(other)),
+      size(std::strlen(other)),
+      arr(new char[capacity + 1]) {
+  StringCopy(arr, other, size);
+}
+
+String::String(const char* other, size_t begin, size_t end)
+    : capacity(end - begin), size(capacity), arr(new char[capacity + 1]) {
+  if (begin == end) {
+    *this = String();
+    return;
+  }
+  StringCopy(arr, other + begin, size);
+}
+
+String::String(const String& other)
+    : capacity(other.capacity), size(other.size), arr(new char[capacity + 1]) {
+  StringCopy(arr, other.arr, size);
+}
+
+String::String(const size_t cap)
+    : capacity(cap), size(0), arr(new char[capacity + 1]) {}
+
+String& String::operator=(const String& other) {
+  String copy = other;
+  Swap(copy);
+  return *this;
+}
+
+String::~String() { delete[] arr; }
+
+void String::Clear() {
+  size = 0;
+  arr[size] = '\0';
+}
+
+void String::PushBack(char character) {
+  if (size == capacity && size != 0) {
+    this->Reserve(capacity * capacity_multiplier);
+  }
+  this->Resize(++size);
+  arr[size - 1] = character;
+}
+
+void String::PopBack() {
+  if (size != 0) {
+    size--;
+    arr[size] = '\0';
+  }
+}
+
+void String::Resize(size_t new_size) {
+  if (new_size > capacity) {
+    this->Reserve(new_size);
+  }
+  size = new_size;
+  arr[size] = '\0';
+}
+
+void String::Resize(size_t new_size, char character) {
+  size_t old_size = size;
+  Resize(new_size);
+  if (new_size > old_size) {
+    for (size_t i = 0; i < new_size - old_size; ++i) {
+      arr[old_size + i] = character;
+    }
+    arr[size] = '\0';
+  }
+}
+
+void String::Reserve(size_t new_cap) {
+  if (new_cap > capacity) {
+    this->MemoryRelocation(new_cap);
+    capacity = new_cap;
+  }
+}
+
+void String::ShrinkToFit() {
+  if (capacity > size) {
+    capacity = size;
+  }
+}
+
+void String::Swap(String& other) {
+  ::Swap(capacity, other.capacity);
+  ::Swap(size, other.size);
+  ::Swap(arr, other.arr);
+}
+
+char& String::operator[](size_t index) { return arr[index]; }
+
+const char& String::operator[](size_t index) const { return arr[index]; }
+
+char& String::Front() { return arr[0]; }
+
+const char& String::Front() const { return arr[0]; }
+
+char& String::Back() { return arr[size - 1]; }
+
+const char& String::Back() const { return arr[size - 1]; }
+
+bool String::Empty() const { return size == 0; }
+
+size_t String::Size() const { return size; }
+
+size_t String::Capacity() const { return capacity; }
+
+const char* String::Data() const { return arr; }
+
+bool String::operator==(const String& other) const {
+  return std::strcmp(arr, other.arr) == 0;
+}
+
+bool String::operator<(const String& other) const {
+  return std::strcmp(arr, other.arr) < 0;
+}
+
+bool String::operator<=(const String& other) const { return !(*this > other); }
+
+bool String::operator>(const String& other) const { return other < *this; }
+
+bool String::operator>=(const String& other) const { return !(*this < other); }
+
+bool String::operator!=(const String& other) const { return !(*this == other); }
+
+String& String::operator+=(const String& other) {
+  if (capacity < size + other.size) {
+    capacity = size + other.size;
+    this->MemoryRelocation(capacity);
+  }
+  memcpy(arr + size, other.arr, other.size);
+  size += other.size;
+  arr[size] = '\0';
+  return *this;
+}
+
+String& String::operator*=(const size_t multiplier) {
+  if (capacity < size * multiplier) {
+    capacity = size * multiplier;
+    this->MemoryRelocation(capacity);
+  }
+  for (size_t i = 1; i < multiplier; ++i) {
+    memcpy(arr + i * size, arr, size);
+  }
+  size *= multiplier;
+  arr[size] = '\0';
+  return *this;
+}
+
+std::vector<String> String::Split(const String& delim) const {
+  std::vector<size_t> indexes;
+  std::vector<String> result;
+  if (*this == delim) {
+    String empty;
+    result.emplace_back(empty);
+    result.emplace_back(empty);
+    return result;
+  }
+  // Finding first indexes of delim
+  bool is_delim;
+  for (size_t i = 0; i < size; ++i) {
+    is_delim = false;
+    if (arr[i] != delim[0]) {
+      continue;
+    }
+    for (size_t j = 0; j < delim.size; ++j) {
+      if (arr[i + j] == delim[j]) {
+        is_delim = true;
+      } else {
+        is_delim = false;
+        break;
+      }
+    }
+    if (is_delim) {
+      indexes.push_back(i);
+      i += delim.size - 1;
+    }
+  }
+
+  // Push_back substrings
+  size_t begin = 0;
+  for (size_t index : indexes) {
+    String temp_string(arr, begin, index);
+    result.push_back(temp_string);
+    begin = index + delim.size;
+  }
+
+  // Check if there is substring after last index
+  if (!indexes.empty() && indexes[indexes.size() - 1] != size) {
+    String temp_string(arr, indexes[indexes.size() - 1] + delim.size, size);
+    result.push_back(temp_string);
+  }
+  if (result.empty()) {
+    result.push_back(*this);
+  }
+  return result;
+}
+
+std::ostream& operator<<(std::ostream& output, const String& string) {
+  output << string.Data();
+  return output;
+}
+
+std::istream& operator>>(std::istream& input, String& string) {
+  char character;
+  string.Clear();
+  while (input >> character) {
+    string.PushBack(character);
+  }
+  return input;
+}
+
+String String::Join(const std::vector<String>& strings) const {
+  String result;
+  size_t new_cap = size * (strings.size() - 1);
+  for (const String& element : strings) {
+    new_cap += element.Size();
+  }
+  if (strings.empty()) {
+    return result;
+  }
+  result.Reserve(new_cap);
+  result += strings[0];
+  for (size_t i = 1; i < strings.size(); ++i) {
+    result += *this;
+    result += strings[i];
+  }
+  return result;
+}
+
+String operator+(const String& first, const String& second) {
+  String result = first;
+  result += second;
+  return result;
+}
+
+String operator*(const String& string, const size_t multiplier) {
+  String result(string);
+  result *= multiplier;
+  return result;
+}
+
+void Swap(size_t& num1, size_t& num2) {
+  size_t temp = num1;
+  num1 = num2;
+  num2 = temp;
+}
+
+void Swap(char*& ptr1, char*& ptr2) {
+  char* temp = ptr1;
+  ptr1 = ptr2;
+  ptr2 = temp;
+}
+
+void StringCopy(char* array, const char* other, size_t size) {
+  memcpy(array, other, size);
+  array[size] = '\0';
+}
+
+void String::MemoryRelocation(size_t new_capacity) {
+  char* temp = arr;
+  arr = new char[new_capacity + 1];
+  memcpy(arr, temp, size);
+  delete[] temp;
+  arr[size] = '\0';
+}
