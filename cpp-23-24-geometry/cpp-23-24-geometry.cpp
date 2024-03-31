@@ -15,8 +15,9 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
 // CONSTRUCTORS
 
 Vector::Vector() : x_(0), y_(0){};
-Vector::Vector(const int64_t& x_coord, const int64_t& y_coord) : x_(x_coord), y_(y_coord){};
-Vector::Vector(const Vector& vector) : x_(vector.x_), y_(vector.y_) {};
+Vector::Vector(const int64_t& x_coord, const int64_t& y_coord)
+    : x_(x_coord), y_(y_coord){};
+Vector::Vector(const Vector& vector) : x_(vector.x_), y_(vector.y_){};
 
 // PUBLIC METHODS
 
@@ -86,7 +87,8 @@ Vector operator*(const int& number, Vector const& vector) {
 
 // OWN METHODS
 
-Point::Point(const int64_t& x_coord, const int64_t& y_coord) : x_(x_coord), y_(y_coord) {}
+Point::Point(const int64_t& x_coord, const int64_t& y_coord)
+    : x_(x_coord), y_(y_coord) {}
 
 int64_t Point::GetX() const { return x_; }
 int64_t Point::GetY() const { return y_; }
