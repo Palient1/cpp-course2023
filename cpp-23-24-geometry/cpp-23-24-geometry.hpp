@@ -39,6 +39,7 @@ class IShape {
   virtual bool ContainsPoint(const Point& point) const = 0;
   virtual bool CrossSegment(const Segment& segment) const = 0;
   virtual IShape* Clone() = 0;
+  virtual ~IShape() = default;
 };
 
 class Point : public IShape {
