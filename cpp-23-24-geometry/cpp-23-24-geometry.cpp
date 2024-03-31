@@ -110,7 +110,9 @@ bool Point::CrossSegment(const Segment& segment) const {
   Vector vector2 = {x_ - segment.GetB().GetX(), y_ - segment.GetB().GetY()};
   return ((vector1 ^ vector2) == 0) &&
          ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) &&
-          (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()));
+          (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY())) ||
+         ((segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX()) &&
+          (segment.GetB().GetY() <= y_ && y_ <= segment.GetA().GetY()));
 }
 
 IShape* Point::Clone() { return new Point(*this); }
