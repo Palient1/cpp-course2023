@@ -243,8 +243,8 @@ IShape* Ray::Clone() { return new Ray(*this); }
 
 // OWN METHODS
 
-Circle::Circle(const Point& start, const int64_t& radius)
-    : o_(start), r_(radius) {}
+Circle::Circle(const Point& point, const int64_t& radius)
+    : o_(point), r_(radius) {}
 
 Point Circle::GetCentre() const { return o_; }
 
