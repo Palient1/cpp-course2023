@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-int64_t DetMat(int64_t, int64_t, int64_t, int64_t);
+int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
 
 
 class Vector {
@@ -10,7 +10,7 @@ class Vector {
 
 public:
     Vector();
-    Vector(int64_t, int64_t);
+    Vector(int64_t x_coord, int64_t y_coord);
 
     int64_t GetX() const;
     int64_t GetY() const;

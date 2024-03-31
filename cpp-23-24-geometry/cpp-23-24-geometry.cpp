@@ -1,7 +1,7 @@
 #include "cpp-23-24-geometry.hpp"
 
-int64_t DetMat(int64_t a, int64_t b, int64_t c, int64_t d) {
-  return (a * c - b * d);
+int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
+  return (mat_a * mat_c - mat_b * mat_d);
 }
 
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
@@ -15,7 +15,7 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
 // CONSTRUCTORS
 
 Vector::Vector() : x_(0), y_(0) {};
-Vector::Vector(int64_t x, int64_t y) : x_(x), y_(y) {};
+Vector::Vector(int64_t x_coord, int64_t y_coord) : x_(x), y_(y) {};
 
 
 // PUBLIC METHODS
@@ -126,8 +126,8 @@ IShape* Point::Clone() {
 
 // ADDITIONAL METHOD
 
-Point operator-(const Point& a, const Point& b) {
-  Point result = {a.GetX() - b.GetX(), a.GetY() - b.GetY()};
+Point operator-(const Point& point1, const Point& point2) {
+  Point result = {point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY()};
   return result;
 }
 
@@ -235,21 +235,21 @@ void Ray::Move(const Vector& vector) {
 }
 
 bool Ray::ContainsPoint(const Point& point) const {
-  Line rayLine = {o_, a_};
-  Point normalVector = {rayLine.GetA(), rayLine.GetB()};
+  Line ray_line = {o_, a_};
+  Point normal_vector = {ray_line.GetA(), ray_line.GetB()};
   return (LineEquation(point, o_, a_) == 0 &&
-          (LineEquation(a_, o_, normalVector) * LineEquation(point, o_, normalVector) >= 0));
+          (LineEquation(a_, o_, normal_vector) * LineEquation(point, o_, normal_vector) >= 0));
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Line rayLine = {o_, a_};
-  Line segmentLine = {segment.GetA(), segment.GetB()};
-  int64_t detSystem = DetMat(rayLine.GetA(), rayLine.GetB(), segmentLine.GetA(), segmentLine.GetB());
-  if (detSystem != 0) {
+  Line ray_line = {o_, a_};
+  Line segment_line = {segment.GetA(), segment.GetB()};
+  int64_t det_system = DetMat(ray_line.GetA(), ray_line.GetB(), segment_line.GetA(), segment_line.GetB());
+  if (det_system != 0) {
     return false;
   }
-  Point intersection = {-DetMat(-rayLine.GetC(), rayLine.GetB(), -segmentLine.GetC(), segmentLine.GetB()) / detSystem,
-                        -DetMat(rayLine.GetA(), -rayLine.GetC(), segmentLine.GetA(), -segmentLine.GetC()) / detSystem};
+  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(), -segment_line.GetC(), segment_line.GetB()) / detSystem,
+                        -DetMat(ray_line.GetA(), -ray_line.GetC(), segment_line.GetA(), -segment_line.GetC()) / detSystem};
   return (segment.ContainsPoint(intersection) && this->ContainsPoint(intersection));
 }
 
