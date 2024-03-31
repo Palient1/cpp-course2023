@@ -9,7 +9,8 @@ class Vector {
 
  public:
   Vector();
-  Vector(int64_t x_coord, int64_t y_coord);
+  Vector(const int64_t& x_coord, const int64_t& y_coord);
+  Vector(const Vector& vector);
 
   int64_t GetX() const;
   int64_t GetY() const;
@@ -43,7 +44,7 @@ class Point : public IShape {
   int64_t y_;
 
  public:
-  Point(int64_t x_coord, int64_t y_coord);
+  Point(const int64_t& x_coord, const int64_t& y_coord);
 
   int64_t GetX() const;
   int64_t GetY() const;
