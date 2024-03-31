@@ -106,8 +106,8 @@ bool Point::ContainsPoint(const Point& point) const {
 }
 
 bool Point::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {x_ + segment.GetA().GetX(), y_ + segment.GetA().GetY()};
-  Vector vector2 = {x_ + segment.GetB().GetX(), y_ + segment.GetB().GetY()};
+  Vector vector1 = {x_ - segment.GetA().GetX(), y_ - segment.GetA().GetY()};
+  Vector vector2 = {x_ - segment.GetB().GetX(), y_ - segment.GetB().GetY()};
   return ((vector1 ^ vector2) == 0) &&
          ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()));
@@ -219,21 +219,16 @@ bool Ray::ContainsPoint(const Point& point) const {
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Line ray_line = {o_, a_};
-  Line segment_line = {segment.GetA(), segment.GetB()};
-  int64_t det_system = DetMat(ray_line.GetA(), ray_line.GetB(),
-                              segment_line.GetA(), segment_line.GetB());
-  if (det_system == 0) {
-    return false;
-  }
-  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(),
-                                -segment_line.GetC(), segment_line.GetB()) /
-                            det_system,
-                        -DetMat(ray_line.GetA(), -ray_line.GetC(),
-                                segment_line.GetA(), -segment_line.GetC()) /
-                            det_system};
-  return (segment.ContainsPoint(intersection) &&
-          this->ContainsPoint(intersection));
+  Vector ray_vector = {a_.GetX() - o_.GetX(),
+                       a_.GetY() - o_.GetY()};
+  Vector segment_vector1 = { o_.GetX() - segment.GetA().GetX(),
+                             o_.GetY() - segment.GetA().GetY()};
+  Vector segment_vector2 = { o_.GetX() - segment.GetB().GetX(),
+                             o_.GetY() - segment.GetB().GetY()};
+  return ((ray_vector * segment_vector1) < 0 &&
+          (ray_vector * segment_vector2) < 0) ||
+          ((ray_vector * segment_vector1) == 0 &&
+           (ray_vector * segment_vector2) == 0);
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
