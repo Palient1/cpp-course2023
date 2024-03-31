@@ -18,7 +18,7 @@ Vector::Vector() : x_(0), y_(0) {}
 Vector::Vector(const int64_t& x_coord, const int64_t& y_coord)
     : x_(x_coord), y_(y_coord) {}
 Vector::Vector(const Vector& vector) : x_(vector.x_), y_(vector.y_) {}
-Vector::Vector(const Point &point) : x_(point.GetX()), y_(point.GetY()) {}
+Vector::Vector(const Point& point) : x_(point.GetX()), y_(point.GetY()) {}
 
 // PUBLIC METHODS
 
