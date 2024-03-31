@@ -147,13 +147,19 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  Vector seg_vec = {a_.GetX() - b_.GetX(), a_.GetY() - b_.GetY()};
-  Vector seg_vec1 = {a_.GetX() - segment.GetA().GetX(),
-                     a_.GetY() - segment.GetA().GetY()};
-  Vector seg_vec2 = {b_.GetX() - segment.GetB().GetX(),
-                     b_.GetY() - segment.GetB().GetY()};
-  return ((seg_vec * seg_vec1) > 0 && (seg_vec * seg_vec2) > 0) ||
-         ((seg_vec * seg_vec1) == 0 && (seg_vec * seg_vec2) == 0);
+  Vector seg_vec_a = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
+  Vector seg_vec_a1 = {segment.GetA().GetX() - a_.GetX(),
+                       segment.GetA().GetY() - a_.GetY()};
+  Vector seg_vec_a2 = {segment.GetB().GetX() - a_.GetX(),
+                       segment.GetB().GetY() - a_.GetY()};
+  Vector seg_vec_b1 = {segment.GetA().GetX() - b_.GetX(),
+                       segment.GetA().GetY() - b_.GetY()};
+  Vector seg_vec_b2 = {segment.GetB().GetX() - b_.GetX(),
+                       segment.GetB().GetY() - b_.GetY()};
+  return (((seg_vec_a * seg_vec_a1) > 0 && (seg_vec_a * seg_vec_a2) > 0) ||
+          ((seg_vec_a * seg_vec_a1) == 0 && (seg_vec_a * seg_vec_a2) == 0)) &&
+         (((-seg_vec_a * seg_vec_b1) > 0 && (-seg_vec_a * seg_vec_b2) > 0) ||
+          ((-seg_vec_a * seg_vec_b1) == 0 && (-seg_vec_a * seg_vec_b2) == 0));
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
