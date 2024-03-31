@@ -33,6 +33,7 @@ class Point;
 class Segment;
 
 class IShape {
+ public:
   virtual void Move(const Vector& vector);
   virtual bool ContainsPoint(const Point& point) const;
   virtual bool CrossSegment(const Segment& segment) const;
