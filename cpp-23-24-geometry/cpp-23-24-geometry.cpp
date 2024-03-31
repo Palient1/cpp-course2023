@@ -5,44 +5,36 @@ int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
 }
 
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
-  return (point.GetX() * (end.GetY() - start.GetY()) + point.GetY() * (start.GetX() - end.GetX()) +
+  return (point.GetX() * (end.GetY() - start.GetY()) +
+          point.GetY() * (start.GetX() - end.GetX()) +
           (start.GetY() * end.GetX() - start.GetX() * end.GetY()));
 }
-
 
 // VECTOR
 
 // CONSTRUCTORS
 
-Vector::Vector() : x_(0), y_(0) {};
-Vector::Vector(int64_t x_coord, int64_t y_coord) : x_(x_coord), y_(y_coord) {};
-
+Vector::Vector() : x_(0), y_(0){};
+Vector::Vector(int64_t x_coord, int64_t y_coord) : x_(x_coord), y_(y_coord){};
 
 // PUBLIC METHODS
 
-int64_t Vector::GetX() const {
-  return x_;
-}
-int64_t Vector::GetY() const {
-  return y_;
-}
-
+int64_t Vector::GetX() const { return x_; }
+int64_t Vector::GetY() const { return y_; }
 
 // OPERATORS
 
 Vector& Vector::operator=(const Vector& vector) = default;
 
-Vector& Vector::operator+= (const Vector& vector) {
+Vector& Vector::operator+=(const Vector& vector) {
   x_ += vector.x_;
   y_ += vector.y_;
   return *this;
 }
 
-Vector& Vector::operator-= (const Vector& vector) {
-  return *this += -vector;
-}
+Vector& Vector::operator-=(const Vector& vector) {  return *this += -vector; }
 
-Vector& Vector::operator*= (const int& number) {
+Vector& Vector::operator*=(const int& number) {
   x_ *= number;
   y_ *= number;
   return *this;
@@ -53,40 +45,37 @@ Vector operator-(const Vector& vector) {
   return result;
 }
 
-Vector operator+ (const Vector& vector1, const Vector& vector2) {
+Vector operator+(const Vector& vector1, const Vector& vector2) {
   Vector result = vector1;
   result += vector2;
   return result;
 }
 
-Vector operator- (const Vector& vector1, const Vector& vector2) {
+Vector operator-(const Vector& vector1, const Vector& vector2) {
   Vector result = vector1;
   result -= vector2;
   return result;
 }
 
-int64_t operator* (const Vector& vector1, const Vector& vector2) {
+int64_t operator*(const Vector& vector1, const Vector& vector2) {
   return vector1.x_ * vector2.x_ + vector1.y_ * vector2.y_;
 }
 
-int64_t operator^ (const Vector& vector1, const Vector& vector2) {
+int64_t operator^(const Vector& vector1, const Vector& vector2) {
   return vector1.x_ * vector2.y_ - vector1.y_ * vector2.x_;
 }
 
-Vector operator* (const Vector& vector, const int& number) {
+Vector operator*(const Vector& vector, const int& number) {
   Vector result = vector;
   result *= number;
   return result;
 }
 
-Vector operator* (const int& number, Vector const& vector) {
+Vector operator*(const int& number, Vector const& vector) {
   Vector result = vector;
   result *= number;
   return result;
 }
-
-
-
 
 // POINT
 
@@ -94,13 +83,8 @@ Vector operator* (const int& number, Vector const& vector) {
 
 Point::Point(int64_t x_coord, int64_t y_coord) : x_(x_coord), y_(y_coord) {}
 
-int64_t Point::GetX() const {
-  return x_;
-}
-int64_t Point::GetY() const {
-  return y_;
-}
-
+int64_t Point::GetX() const { return x_; }
+int64_t Point::GetY() const { return y_; }
 
 // VIRTUAL METHODS
 
@@ -114,15 +98,15 @@ bool Point::ContainsPoint(const Point& point) const {
 }
 
 bool Point::CrossSegment(const Segment& segment) const {
-  return (((x_ - segment.GetA().GetX()) * (segment.GetB().GetY() - segment.GetA().GetY())) ==
-          ((y_ - segment.GetA().GetY()) * (segment.GetB().GetX() - segment.GetA().GetX()))) &&
+  return (((x_ - segment.GetA().GetX()) *
+           (segment.GetB().GetY() - segment.GetA().GetY())) ==
+          ((y_ - segment.GetA().GetY()) *
+           (segment.GetB().GetX() - segment.GetA().GetX()))) &&
          ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()));
 }
 
-IShape* Point::Clone() {
-  return new Point(*this);
-}
+IShape* Point::Clone() { return new Point(*this); }
 
 // ADDITIONAL METHOD
 
@@ -131,20 +115,12 @@ Point operator-(const Point& point1, const Point& point2) {
   return result;
 }
 
-
-
-
 // SEGMENT
 
 // OWN METHODS
 
-Point Segment::GetA() const {
-  return a_;
-}
-Point Segment::GetB() const {
-  return b_;
-}
-
+Point Segment::GetA() const { return a_; }
+Point Segment::GetB() const { return b_; }
 
 // VIRTUAL METHODS
 
@@ -159,18 +135,16 @@ bool Segment::ContainsPoint(const Point& point) const {
 
 bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
-  Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(), segment.GetB().GetY() - segment.GetA().GetY()};
-  return ((vector1 ^ vector2) == 0 && (this->ContainsPoint(segment.GetA()) || this->ContainsPoint(segment.GetB())) ||
+  Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
+                      segment.GetB().GetY() - segment.GetA().GetY()};
+  return ((vector1 ^ vector2) == 0 && (this->ContainsPoint(segment.GetA()) ||
+                                       this->ContainsPoint(segment.GetB())) ||
           DetMat(b_.GetY() - a_.GetY(), b_.GetX() - a_.GetX(),
-                 segment.GetB().GetY() - segment.GetA().GetY(), segment.GetB().GetX() - segment.GetA().GetX()) != 0);
+                 segment.GetB().GetY() - segment.GetA().GetY(),
+                 segment.GetB().GetX() - segment.GetA().GetX()) != 0);
 }
 
-IShape* Segment::Clone() {
-  return new Segment(*this);
-}
-
-
-
+IShape* Segment::Clone() { return new Segment(*this); }
 
 // LINE
 
@@ -178,13 +152,9 @@ IShape* Segment::Clone() {
 
 Line::Line(const Point& start, const Point& end) : a_(start), b_(end) {}
 
-int64_t Line::GetA() const {
-  return (b_.GetY() - a_.GetY());
-}
+int64_t Line::GetA() const { return (b_.GetY() - a_.GetY()); }
 
-int64_t Line::GetB() const {
-  return (a_.GetX() - b_.GetX());
-}
+int64_t Line::GetB() const { return (a_.GetX() - b_.GetX()); }
 
 int64_t Line::GetC() const {
   return (a_.GetY() * b_.GetY() - a_.GetX() * b_.GetY());
@@ -203,29 +173,23 @@ bool Line::ContainsPoint(const Point& point) const {
 }
 
 bool Line::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA(), a_, b_) * LineEquation(segment.GetB(), a_, b_) <= 0);
+  return (LineEquation(segment.GetA(), a_, b_)  *
+              LineEquation(segment.GetB(), a_, b_) <=
+          0);
 }
 
-IShape* Line::Clone() {
-  return new Line(*this);
-}
-
-
-
+IShape* Line::Clone() { return new Line(*this); }
 
 // RAY
 
 // OWN METHODS
 
-Point Ray::GetA() const {
-  return o_;
-}
+Point Ray::GetA() const { return o_; }
 
 Vector Ray::GetVector() const {
   Vector result = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
   return result;
 }
-
 
 // VIRTUAL METHODS
 
@@ -238,46 +202,42 @@ bool Ray::ContainsPoint(const Point& point) const {
   Line ray_line = {o_, a_};
   Point normal_vector = {ray_line.GetA(), ray_line.GetB()};
   return (LineEquation(point, o_, a_) == 0 &&
-          (LineEquation(a_, o_, normal_vector) * LineEquation(point, o_, normal_vector) >= 0));
+          (LineEquation(a_, o_, normal_vector) *
+               LineEquation(point, o_, normal_vector) >=
+          0));
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
   Line ray_line = {o_, a_};
   Line segment_line = {segment.GetA(), segment.GetB()};
-  int64_t det_system = DetMat(ray_line.GetA(), ray_line.GetB(), segment_line.GetA(), segment_line.GetB());
+  int64_t det_system = DetMat(ray_line.GetA(), ray_line.GetB(),
+                              segment_line.GetA(), segment_line.GetB());
   if (det_system != 0) {
     return false;
   }
-  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(), -segment_line.GetC(), segment_line.GetB()) / det_system,
-                        -DetMat(ray_line.GetA(), -ray_line.GetC(), segment_line.GetA(), -segment_line.GetC()) / det_system};
-  return (segment.ContainsPoint(intersection) && this->ContainsPoint(intersection));
+  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(),
+                                        -segment_line.GetC(), segment_line.GetB()) /
+                                    det_system,
+                        -DetMat(ray_line.GetA(), -ray_line.GetC(),
+                                        segment_line.GetA(), -segment_line.GetC()) /
+                                    det_system};
+  return (segment.ContainsPoint(intersection) &&
+          this->ContainsPoint(intersection));
 }
 
-IShape* Ray::Clone() {
-  return new Ray(*this);
-}
-
-
-
+IShape* Ray::Clone() { return new Ray(*this); }
 
 // CIRCLE
 
 // OWN METHODS
 
-Point Circle::GetCentre() const {
-  return o_;
-}
+Point Circle::GetCentre() const { return o_; }
 
-int64_t Circle::GetRadius() const {
-  return r_;
-}
-
+int64_t Circle::GetRadius() const { return r_; }
 
 // VIRTUAL METHODS
 
-void Circle::Move(const Vector& vector) {
-  o_.Move(vector);
-}
+void Circle::Move(const Vector& vector) {  o_.Move(vector); }
 
 bool Circle::ContainsPoint(const Point& point) const {
   return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
@@ -288,9 +248,8 @@ bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
           (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) /
-          (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <= r_;
+             (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <=
+          r_;
 }
 
-IShape* Circle::Clone() {
-  return new Circle(*this);
-}
+IShape* Circle::Clone() { return new Circle(*this); }
