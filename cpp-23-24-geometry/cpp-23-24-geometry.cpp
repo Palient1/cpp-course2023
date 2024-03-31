@@ -147,7 +147,7 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector seg_vec1 = {a_.GetX() - segment.GetA().GetX(),
                      a_.GetY() - segment.GetA().GetY()};
   Vector seg_vec2 = {b_.GetX() - segment.GetB().GetX(),
-                            b_.GetY() - segment.GetB().GetY()};
+                     b_.GetY() - segment.GetB().GetY()};
   return ((seg_vec * seg_vec1) > 0 && (seg_vec * seg_vec2) > 0) ||
          ((seg_vec * seg_vec1) == 0 && (seg_vec * seg_vec2) == 0);
 }
@@ -221,9 +221,9 @@ bool Ray::ContainsPoint(const Point& point) const {
 bool Ray::CrossSegment(const Segment& segment) const {
   Vector ray_vec = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
   Vector seg_vec1 = {o_.GetX() - segment.GetA().GetX(),
-                            o_.GetY() - segment.GetA().GetY()};
+                     o_.GetY() - segment.GetA().GetY()};
   Vector seg_vec2 = {o_.GetX() - segment.GetB().GetX(),
-                            o_.GetY() - segment.GetB().GetY()};
+                     o_.GetY() - segment.GetB().GetY()};
   return ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) < 0) ||
          ((ray_vec * seg_vec1) == 0 && (ray_vec * seg_vec2) == 0);
 }
