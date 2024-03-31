@@ -5,8 +5,8 @@ int64_t DetMat(int64_t, int64_t, int64_t, int64_t);
 
 
 class Vector {
-    int64_t x;
-    int64_t y;
+    int64_t x_;
+    int64_t y_;
 
 public:
     Vector();
@@ -41,8 +41,8 @@ class IShape {
 };
 
 class Point : public IShape {
-    int64_t x;
-    int64_t y;
+    int64_t x_;
+    int64_t y_;
 
 public:
     Point(int64_t x, int64_t y);
@@ -59,8 +59,8 @@ public:
 Point operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
-    Point a;
-    Point b;
+    Point a_;
+    Point b_;
 
 public:
     Point GetA() const;
@@ -76,8 +76,8 @@ public:
 int64_t LineEquation(const Point& x, const Point& a, const Point& b);
 
 class Line: public IShape {
-    Point a;
-    Point b;
+    Point a_;
+    Point b_;
 
 public:
     Line(const Point& a, const Point& b);
@@ -94,8 +94,8 @@ public:
 
 
 class Ray: public IShape {
-    Point o;
-    Point a;
+    Point o_;
+    Point a_;
 
 public:
     Point GetA() const;
@@ -108,8 +108,8 @@ public:
 };
 
 class Circle : public IShape {
-    Point o;
-    int64_t r;
+    Point o_;
+    int64_t r_;
 
 public:
     Point GetCentre() const;

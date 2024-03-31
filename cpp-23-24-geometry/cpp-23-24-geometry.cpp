@@ -14,17 +14,17 @@ int64_t LineEquation(const Point& x, const Point& a, const Point& b) {
 
 // CONSTRUCTORS
 
-Vector::Vector() : x(0), y(0) {};
-Vector::Vector(int64_t x, int64_t y) : x(x), y(y) {};
+Vector::Vector() : x_(0), y_(0) {};
+Vector::Vector(int64_t x, int64_t y) : x_(x), y_(y) {};
 
 
 // PUBLIC METHODS
 
 int64_t Vector::GetX() const {
-  return x;
+  return x_;
 }
 int64_t Vector::GetY() const {
-  return y;
+  return y_;
 }
 
 
@@ -33,8 +33,8 @@ int64_t Vector::GetY() const {
 Vector& Vector::operator=(const Vector& vector) = default;
 
 Vector& Vector::operator+= (const Vector& vector) {
-  x += vector.x;
-  y += vector.y;
+  x_ += vector.x_;
+  y_ += vector.y_;
   return *this;
 }
 
@@ -43,13 +43,13 @@ Vector& Vector::operator-= (const Vector& vector) {
 }
 
 Vector& Vector::operator*= (const int& number) {
-  x *= number;
-  y *= number;
+  x_ *= number;
+  y_ *= number;
   return *this;
 }
 
 Vector operator-(const Vector& vector) {
-  Vector result = {-vector.x, -vector.y};
+  Vector result = {-vector.x_, -vector.y_};
   return result;
 }
 
@@ -66,11 +66,11 @@ Vector operator- (const Vector& vector1, const Vector& vector2) {
 }
 
 int64_t operator* (const Vector& vector1, const Vector& vector2) {
-  return vector1.x * vector2.x + vector1.y * vector2.y;
+  return vector1.x_ * vector2.x_ + vector1.y_ * vector2.y_;
 }
 
 int64_t operator^ (const Vector& vector1, const Vector& vector2) {
-  return vector1.x * vector2.y - vector1.y * vector2.x;
+  return vector1.x_ * vector2.y_ - vector1.y_ * vector2.x_;
 }
 
 Vector operator* (const Vector& vector, const int& number) {
@@ -92,32 +92,32 @@ Vector operator* (const int& number, Vector const& vector) {
 
 // OWN METHODS
 
-Point::Point(int64_t x, int64_t y) : x(x), y(y) {}
+Point::Point(int64_t x, int64_t y) : x_(x), y_(y) {}
 
 int64_t Point::GetX() const {
-  return x;
+  return x_;
 }
 int64_t Point::GetY() const {
-  return y;
+  return y_;
 }
 
 
 // VIRTUAL METHODS
 
 void Point::Move(const Vector& vector) {
-  x += vector.GetX();
-  y += vector.GetY();
+  x_ += vector.GetX();
+  y_ += vector.GetY();
 }
 
 bool Point::ContainsPoint(const Point& point) const {
-  return x == point.GetX() && y == point.GetY();
+  return x_ == point.GetX() && y_ == point.GetY();
 }
 
 bool Point::CrossSegment(const Segment& segment) const {
-  return (((x - segment.GetA().GetX()) * (segment.GetB().GetY() - segment.GetA().GetY())) ==
-          ((y - segment.GetA().GetY()) * (segment.GetB().GetX() - segment.GetA().GetX()))) &&
-         ((segment.GetA().GetX() <= x && x <= segment.GetB().GetX()) ||
-          (segment.GetA().GetY() <= y && y <= segment.GetB().GetY()));
+  return (((x_ - segment.GetA().GetX()) * (segment.GetB().GetY() - segment.GetA().GetY())) ==
+          ((y_ - segment.GetA().GetY()) * (segment.GetB().GetX() - segment.GetA().GetX()))) &&
+         ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
+          (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()));
 }
 
 IShape* Point::Clone() {
@@ -139,18 +139,18 @@ Point operator-(const Point& a, const Point& b) {
 // OWN METHODS
 
 Point Segment::GetA() const {
-  return a;
+  return a_;
 }
 Point Segment::GetB() const {
-  return b;
+  return b_;
 }
 
 
 // VIRTUAL METHODS
 
 void Segment::Move(const Vector& vector) {
-  a.Move(vector);
-  b.Move(vector);
+  a_.Move(vector);
+  b_.Move(vector);
 }
 
 bool Segment::ContainsPoint(const Point& point) const {
@@ -158,10 +158,10 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {b.GetX() - a.GetX(), b.GetY() - a.GetY()};
+  Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
   Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(), segment.GetB().GetY() - segment.GetA().GetY()};
   return ((vector1 ^ vector2) == 0 && (this->ContainsPoint(segment.GetA()) || this->ContainsPoint(segment.GetB())) ||
-          DetMat(b.GetY() - a.GetY(), b.GetX() - a.GetX(),
+          DetMat(b_.GetY() - a_.GetY(), b_.GetX() - a_.GetX(),
                  segment.GetB().GetY() - segment.GetA().GetY(), segment.GetB().GetX() - segment.GetA().GetX()) != 0);
 }
 
@@ -176,34 +176,34 @@ IShape* Segment::Clone() {
 
 // OWN METHODS
 
-Line::Line(const Point& a, const Point& b) : a(a), b(b) {}
+Line::Line(const Point& a, const Point& b) : a_(a), b_(b) {}
 
 int64_t Line::GetA() const {
-  return (b.GetY() - a.GetY());
+  return (b_.GetY() - a_.GetY());
 }
 
 int64_t Line::GetB() const {
-  return (a.GetX() - b.GetX());
+  return (a_.GetX() - b_.GetX());
 }
 
 int64_t Line::GetC() const {
-  return (a.GetY() * b.GetY() - a.GetX() * b.GetY());
+  return (a_.GetY() * b_.GetY() - a_.GetX() * b_.GetY());
 }
 
 // VIRTUAL METHODS
 
 void Line::Move(const Vector& vector) {
-  a.Move(vector);
-  b.Move(vector);
+  a_.Move(vector);
+  b_.Move(vector);
 }
 
 bool Line::ContainsPoint(const Point& point) const {
-  return (((point.GetX() - a.GetX()) * (b.GetY() - a.GetY())) ==
-          ((point.GetY() - a.GetY()) * (b.GetX() - a.GetX())));
+  return (((point.GetX() - a_.GetX()) * (b_.GetY() - a_.GetY())) ==
+          ((point.GetY() - a_.GetY()) * (b_.GetX() - a_.GetX())));
 }
 
 bool Line::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA(), a, b) * LineEquation(segment.GetB(), a, b) <= 0);
+  return (LineEquation(segment.GetA(), a_, b_) * LineEquation(segment.GetB(), a_, b_) <= 0);
 }
 
 IShape* Line::Clone() {
@@ -218,11 +218,11 @@ IShape* Line::Clone() {
 // OWN METHODS
 
 Point Ray::GetA() const {
-  return o;
+  return o_;
 }
 
 Vector Ray::GetVector() const {
-  Vector result = {a.GetX() - o.GetX(), a.GetY() - o.GetY()};
+  Vector result = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
   return result;
 }
 
@@ -230,19 +230,19 @@ Vector Ray::GetVector() const {
 // VIRTUAL METHODS
 
 void Ray::Move(const Vector& vector) {
-  o.Move(vector);
-  a.Move(vector);
+  o_.Move(vector);
+  a_.Move(vector);
 }
 
 bool Ray::ContainsPoint(const Point& point) const {
-  Line rayLine = {o, a};
+  Line rayLine = {o_, a_};
   Point normalVector = {rayLine.GetA(), rayLine.GetB()};
-  return (LineEquation(point, o, a) == 0 &&
-          (LineEquation(a, o, normalVector) * LineEquation(point, o, normalVector) >= 0));
+  return (LineEquation(point, o_, a_) == 0 &&
+          (LineEquation(a_, o_, normalVector) * LineEquation(point, o_, normalVector) >= 0));
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Line rayLine = {o, a};
+  Line rayLine = {o_, a_};
   Line segmentLine = {segment.GetA(), segment.GetB()};
   int64_t detSystem = DetMat(rayLine.GetA(), rayLine.GetB(), segmentLine.GetA(), segmentLine.GetB());
   if (detSystem != 0) {
@@ -265,30 +265,30 @@ IShape* Ray::Clone() {
 // OWN METHODS
 
 Point Circle::GetCentre() const {
-  return o;
+  return o_;
 }
 
 int64_t Circle::GetRadius() const {
-  return r;
+  return r_;
 }
 
 
 // VIRTUAL METHODS
 
 void Circle::Move(const Vector& vector) {
-  o.Move(vector);
+  o_.Move(vector);
 }
 
 bool Circle::ContainsPoint(const Point& point) const {
-  return (((point.GetX() - o.GetX()) * (point.GetX() - o.GetX())) +
-          ((point.GetY() - o.GetY()) * (point.GetY() - o.GetY()))) == r * r;
+  return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
+          ((point.GetY() - o_.GetY()) * (point.GetY() - o_.GetY()))) == r_ * r_;
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
-  return ((line.GetA() * o.GetX() + line.GetB() * o.GetY() + line.GetC()) *
-          (line.GetA() * o.GetX() + line.GetB() * o.GetY() + line.GetC())) /
-          (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <= r;
+  return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
+          (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) /
+          (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <= r_;
 }
 
 IShape* Circle::Clone() {
