@@ -14,10 +14,10 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
 
 // CONSTRUCTORS
 
-Vector::Vector() : x_(0), y_(0){}
+Vector::Vector() : x_(0), y_(0) {}
 Vector::Vector(const int64_t& x_coord, const int64_t& y_coord)
-    : x_(x_coord), y_(y_coord){}
-Vector::Vector(const Vector& vector) : x_(vector.x_), y_(vector.y_){}
+    : x_(x_coord), y_(y_coord) {}
+Vector::Vector(const Vector& vector) : x_(vector.x_), y_(vector.y_) {}
 
 // PUBLIC METHODS
 
@@ -88,7 +88,7 @@ Vector operator*(const int& number, Vector const& vector) {
 // OWN METHODS
 
 Point::Point(const int64_t& x_coord, const int64_t& y_coord)
-    : x_(x_coord), y_(y_coord){}
+    : x_(x_coord), y_(y_coord) {}
 
 int64_t Point::GetX() const { return x_; }
 int64_t Point::GetY() const { return y_; }
@@ -126,9 +126,7 @@ Point operator-(const Point& point1, const Point& point2) {
 
 // OWN METHODS
 
-Segment::Segment(const Point& start, const Point& end)
-    : a_(start), b_(end){}
-
+Segment::Segment(const Point& start, const Point& end) : a_(start), b_(end) {}
 
 Point Segment::GetA() const { return a_; }
 Point Segment::GetB() const { return b_; }
@@ -196,7 +194,7 @@ IShape* Line::Clone() { return new Line(*this); }
 // OWN METHODS
 
 Ray::Ray(const Point& start, const Point& guiding_vector)
-    : o_(start), a_(guiding_vector){}
+    : o_(start), a_(guiding_vector) {}
 
 Point Ray::GetA() const { return o_; }
 
@@ -244,6 +242,9 @@ IShape* Ray::Clone() { return new Ray(*this); }
 // CIRCLE
 
 // OWN METHODS
+
+Circle::Circle(const Point& start, const int64_t& radius)
+    : o_(start), r_(radius) {}
 
 Point Circle::GetCentre() const { return o_; }
 

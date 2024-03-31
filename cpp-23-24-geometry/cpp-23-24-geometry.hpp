@@ -113,6 +113,8 @@ class Circle : public IShape {
   int64_t r_;
 
  public:
+  Circle(const Point& point, const int64_t& radius);
+
   Point GetCentre() const;
   int64_t GetRadius() const;
 
