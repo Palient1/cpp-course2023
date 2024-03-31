@@ -62,6 +62,8 @@ class Segment : public IShape {
   Point b_;
 
  public:
+  Segment(const Point& start, const Point& end);
+
   Point GetA() const;
   Point GetB() const;
 
@@ -95,6 +97,8 @@ class Ray : public IShape {
   Point a_;
 
  public:
+  Ray(const Point& start, const Point& guiding_vector);
+
   Point GetA() const;
   Vector GetVector() const;
 
