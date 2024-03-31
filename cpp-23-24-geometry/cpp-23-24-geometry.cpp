@@ -124,6 +124,13 @@ IShape* Point::Clone() {
   return new Point(*this);
 }
 
+// ADDITIONAL METHOD
+
+Point operator-(const Point& a, const Point& b) {
+  Point result = {a.GetX() - b.GetX(), a.GetY() - b.GetY()};
+  return result;
+}
+
 
 
 

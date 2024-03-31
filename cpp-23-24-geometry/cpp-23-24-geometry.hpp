@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-int64_t detMat(int64_t, int64_t, int64_t, int64_t);
+int64_t DetMat(int64_t, int64_t, int64_t, int64_t);
 
 
 class Vector {
@@ -15,18 +15,18 @@ public:
     int64_t GetX() const;
     int64_t GetY() const;
 
-    Vector& operator=(const Vector&);
-    Vector& operator+= (const Vector&);
-    Vector& operator-= (const Vector&);
-    Vector& operator*= (const int&);
-    friend Vector operator-(const Vector&);
+    Vector& operator=(const Vector& vector);
+    Vector& operator+= (const Vector& vector);
+    Vector& operator-= (const Vector& vector);
+    Vector& operator*= (const int& number);
+    friend Vector operator-(const Vector& vector);
 
-    friend Vector operator+ (const Vector&, const Vector&);
-    friend Vector operator- (const Vector&, const Vector&);
-    friend int64_t operator* (const Vector&, const Vector&);
-    friend int64_t operator^ (const Vector&, const Vector&);
-    friend Vector operator* (const Vector&, const int&);
-    friend Vector operator* (const int&, const Vector&);
+    friend Vector operator+ (const Vector& vector1, const Vector& vector2);
+    friend Vector operator- (const Vector& vector1, const Vector& vector2);
+    friend int64_t operator* (const Vector& vector1, const Vector& vector2);
+    friend int64_t operator^ (const Vector& vector1, const Vector& vector2);
+    friend Vector operator* (const Vector& vector, const int& number);
+    friend Vector operator* (const int& number, const Vector& vector);
 
 };
 
@@ -34,9 +34,9 @@ class Point;
 class Segment;
 
 class IShape {
-    virtual void Move(const Vector&);
-    virtual bool ContainsPoint(const Point&) const;
-    virtual bool CrossSegment(const Segment&) const;
+    virtual void Move(const Vector& vector);
+    virtual bool ContainsPoint(const Point& point) const;
+    virtual bool CrossSegment(const Segment& segment) const;
     virtual IShape* Clone();
 };
 
@@ -45,17 +45,18 @@ class Point : public IShape {
     int64_t y;
 
 public:
-    Point(int64_t, int64_t);
+    Point(int64_t x, int64_t y);
 
     int64_t GetX() const;
     int64_t GetY() const;
 
-    void Move(const Vector&) override;
-    bool ContainsPoint(const Point&) const override;
-    bool CrossSegment(const Segment&) const override;
+    void Move(const Vector& vector) override;
+    bool ContainsPoint(const Point& point) const override;
+    bool CrossSegment(const Segment& segment) const override;
     IShape* Clone() override;
+    friend Point operator-(const Point& point1, const Point& point2);
 };
-Point operator-(const Point&, const Point&);
+Point operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
     Point a;
@@ -65,29 +66,29 @@ public:
     Point GetA() const;
     Point GetB() const;
 
-    void Move(const Vector&) override;
-    bool ContainsPoint(const Point&) const override;
-    bool CrossSegment(const Segment&) const override;
+    void Move(const Vector& vector) override;
+    bool ContainsPoint(const Point& point) const override;
+    bool CrossSegment(const Segment& segment) const override;
     IShape* Clone() override;
 };
 
 
-int64_t LineEquation(const Point&, const Point&, const Point&);
+int64_t LineEquation(const Point& x, const Point& a, const Point& b);
 
 class Line: public IShape {
     Point a;
     Point b;
 
 public:
-    Line(const Point&, const Point&);
+    Line(const Point& a, const Point& b);
 
     int64_t GetA() const;
     int64_t GetB() const;
     int64_t GetC() const;
 
-    void Move(const Vector&) override;
-    bool ContainsPoint(const Point&) const override;
-    bool CrossSegment(const Segment&) const override;
+    void Move(const Vector& vector) override;
+    bool ContainsPoint(const Point& point) const override;
+    bool CrossSegment(const Segment& segment) const override;
     IShape* Clone() override;
 };
 
@@ -100,9 +101,9 @@ public:
     Point GetA() const;
     Vector GetVector() const;
 
-    void Move(const Vector&) override;
-    bool ContainsPoint(const Point&) const override;
-    bool CrossSegment(const Segment&) const override;
+    void Move(const Vector& vector) override;
+    bool ContainsPoint(const Point& point) const override;
+    bool CrossSegment(const Segment& segment) const override;
     IShape* Clone() override;
 };
 
@@ -114,8 +115,8 @@ public:
     Point GetCentre() const;
     int64_t GetRadius() const;
 
-    void Move(const Vector&) override;
-    bool ContainsPoint(const Point&) const override;
-    bool CrossSegment(const Segment&) const override;
+    void Move(const Vector& vector) override;
+    bool ContainsPoint(const Point& point) const override;
+    bool CrossSegment(const Segment& segment) const override;
     IShape* Clone() override;
 };
