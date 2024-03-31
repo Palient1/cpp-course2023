@@ -45,7 +45,7 @@ class Point : public IShape {
     int64_t y_;
 
 public:
-    Point(int64_t x, int64_t y);
+    Point(int64_t xCoord, int64_t yCoord);
 
     int64_t GetX() const;
     int64_t GetY() const;
@@ -73,14 +73,14 @@ public:
 };
 
 
-int64_t LineEquation(const Point& x, const Point& a, const Point& b);
+int64_t LineEquation(const Point& point, const Point& start, const Point& end);
 
 class Line: public IShape {
     Point a_;
     Point b_;
 
 public:
-    Line(const Point& a, const Point& b);
+    Line(const Point& start, const Point& end);
 
     int64_t GetA() const;
     int64_t GetB() const;

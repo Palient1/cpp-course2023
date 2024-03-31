@@ -4,9 +4,9 @@ int64_t DetMat(int64_t a, int64_t b, int64_t c, int64_t d) {
   return (a * c - b * d);
 }
 
-int64_t LineEquation(const Point& x, const Point& a, const Point& b) {
-  return (x.GetX() * (b.GetY() - a.GetY()) + x.GetY() * (a.GetX() - b.GetX()) +
-          (a.GetY() * b.GetX() - a.GetX() * b.GetY()));
+int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
+  return (point.GetX() * (end.GetY() - start.GetY()) + point.GetY() * (start.GetX() - end.GetX()) +
+          (start.GetY() * end.GetX() - start.GetX() * end.GetY()));
 }
 
 
@@ -92,7 +92,7 @@ Vector operator* (const int& number, Vector const& vector) {
 
 // OWN METHODS
 
-Point::Point(int64_t x, int64_t y) : x_(x), y_(y) {}
+Point::Point(int64_t xCoord, int64_t yCoord) : x_(xCoord), y_(yCoord) {}
 
 int64_t Point::GetX() const {
   return x_;
@@ -176,7 +176,7 @@ IShape* Segment::Clone() {
 
 // OWN METHODS
 
-Line::Line(const Point& a, const Point& b) : a_(a), b_(b) {}
+Line::Line(const Point& start, const Point& end) : a_(start), b_(end) {}
 
 int64_t Line::GetA() const {
   return (b_.GetY() - a_.GetY());
