@@ -109,7 +109,7 @@ bool Point::CrossSegment(const Segment& segment) const {
   Vector vector1 = {x_ - segment.GetA().GetX(), y_ - segment.GetA().GetY()};
   Vector vector2 = {x_ - segment.GetB().GetX(), y_ - segment.GetB().GetY()};
   return ((vector1 ^ vector2) == 0) &&
-         ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
+         ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) &&
           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()));
 }
 
@@ -143,13 +143,13 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
-  Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
-                    segment.GetB().GetY() - segment.GetA().GetY()};
-  return (vector1 ^ vector2) == 0 &&
-         (this->ContainsPoint(segment.GetA()) ||
-          this->ContainsPoint(segment.GetB()) || segment.ContainsPoint(a_) ||
-          segment.ContainsPoint(b_));
+  Vector seg_vec = {a_.GetX() - b_.GetX(), a_.GetY() - b_.GetY()};
+  Vector seg_vec1 = {a_.GetX() - segment.GetA().GetX(),
+                     a_.GetY() - segment.GetA().GetY()};
+  Vector seg_vec2 = {b_.GetX() - segment.GetB().GetX(),
+                            b_.GetY() - segment.GetB().GetY()};
+  return ((seg_vec * seg_vec1) > 0 && (seg_vec * seg_vec2) > 0) ||
+         ((seg_vec * seg_vec1) == 0 && (seg_vec * seg_vec2) == 0);
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
@@ -219,15 +219,13 @@ bool Ray::ContainsPoint(const Point& point) const {
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Vector ray_vector = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
-  Vector segment_vector1 = {o_.GetX() - segment.GetA().GetX(),
+  Vector ray_vec = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
+  Vector seg_vec1 = {o_.GetX() - segment.GetA().GetX(),
                             o_.GetY() - segment.GetA().GetY()};
-  Vector segment_vector2 = {o_.GetX() - segment.GetB().GetX(),
+  Vector seg_vec2 = {o_.GetX() - segment.GetB().GetX(),
                             o_.GetY() - segment.GetB().GetY()};
-  return ((ray_vector * segment_vector1) < 0 &&
-          (ray_vector * segment_vector2) < 0) ||
-         ((ray_vector * segment_vector1) == 0 &&
-          (ray_vector * segment_vector2) == 0);
+  return ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) < 0) ||
+         ((ray_vec * seg_vec1) == 0 && (ray_vec * seg_vec2) == 0);
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
