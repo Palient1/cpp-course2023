@@ -92,7 +92,7 @@ Vector operator* (const int& number, Vector const& vector) {
 
 // OWN METHODS
 
-Point::Point(int64_t xCoord, int64_t yCoord) : x_(xCoord), y_(yCoord) {}
+Point::Point(int64_t x_coord, int64_t y_coord) : x_(x_coord), y_(y_coord) {}
 
 int64_t Point::GetX() const {
   return x_;

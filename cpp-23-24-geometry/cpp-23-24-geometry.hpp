@@ -45,7 +45,7 @@ class Point : public IShape {
     int64_t y_;
 
 public:
-    Point(int64_t xCoord, int64_t yCoord);
+    Point(int64_t x_coord, int64_t y_coord);
 
     int64_t GetX() const;
     int64_t GetY() const;
