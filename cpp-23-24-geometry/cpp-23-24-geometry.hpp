@@ -58,6 +58,7 @@ class Point : public IShape {
   IShape* Clone() override;
   friend Point operator-(const Point& point1, const Point& point2);
 };
+
 Point operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
