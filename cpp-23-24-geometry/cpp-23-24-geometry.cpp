@@ -24,7 +24,11 @@ int64_t Vector::GetY() const { return y_; }
 
 // OPERATORS
 
-Vector& Vector::operator=(const Vector& vector) = default;
+Vector& Vector::operator=(const Vector& vector) {
+  x_ = vector.x_;
+  y_ = vector.y_;
+  return *this;
+};
 
 Vector& Vector::operator+=(const Vector& vector) {
   x_ += vector.x_;
