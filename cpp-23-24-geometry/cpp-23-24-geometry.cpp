@@ -219,16 +219,15 @@ bool Ray::ContainsPoint(const Point& point) const {
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Vector ray_vector = {a_.GetX() - o_.GetX(),
-                       a_.GetY() - o_.GetY()};
-  Vector segment_vector1 = { o_.GetX() - segment.GetA().GetX(),
-                             o_.GetY() - segment.GetA().GetY()};
-  Vector segment_vector2 = { o_.GetX() - segment.GetB().GetX(),
-                             o_.GetY() - segment.GetB().GetY()};
+  Vector ray_vector = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
+  Vector segment_vector1 = {o_.GetX() - segment.GetA().GetX(),
+                            o_.GetY() - segment.GetA().GetY()};
+  Vector segment_vector2 = {o_.GetX() - segment.GetB().GetX(),
+                            o_.GetY() - segment.GetB().GetY()};
   return ((ray_vector * segment_vector1) < 0 &&
           (ray_vector * segment_vector2) < 0) ||
-          ((ray_vector * segment_vector1) == 0 &&
-           (ray_vector * segment_vector2) == 0);
+         ((ray_vector * segment_vector1) == 0 &&
+          (ray_vector * segment_vector2) == 0);
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
