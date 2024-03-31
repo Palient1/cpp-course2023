@@ -3,12 +3,11 @@
 
 int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
 
-
 class Vector {
   int64_t x_;
   int64_t y_;
 
-public:
+ public:
   Vector();
   Vector(int64_t x_coord, int64_t y_coord);
 
@@ -16,18 +15,17 @@ public:
   int64_t GetY() const;
 
   Vector& operator=(const Vector& vector);
-  Vector& operator+= (const Vector& vector);
-  Vector& operator-= (const Vector& vector);
-  Vector& operator*= (const int& number);
+  Vector& operator+=(const Vector& vector);
+  Vector& operator-=(const Vector& vector);
+  Vector& operator*=(const int& number);
   friend Vector operator-(const Vector& vector);
 
-  friend Vector operator+ (const Vector& vector1, const Vector& vector2);
-  friend Vector operator- (const Vector& vector1, const Vector& vector2);
-  friend int64_t operator* (const Vector& vector1, const Vector& vector2);
-  friend int64_t operator^ (const Vector& vector1, const Vector& vector2);
-  friend Vector operator* (const Vector& vector, const int& number);
-  friend Vector operator* (const int& number, const Vector& vector);
-
+  friend Vector operator+(const Vector& vector1, const Vector& vector2);
+  friend Vector operator-(const Vector& vector1, const Vector& vector2);
+  friend int64_t operator*(const Vector& vector1, const Vector& vector2);
+  friend int64_t operator^(const Vector& vector1, const Vector& vector2);
+  friend Vector operator*(const Vector& vector, const int& number);
+  friend Vector operator*(const int& number, const Vector& vector);
 };
 
 class Point;
@@ -44,7 +42,7 @@ class Point : public IShape {
   int64_t x_;
   int64_t y_;
 
-public:
+ public:
   Point(int64_t x_coord, int64_t y_coord);
 
   int64_t GetX() const;
@@ -72,14 +70,13 @@ public:
   IShape* Clone() override;
 };
 
-
 int64_t LineEquation(const Point& point, const Point& start, const Point& end);
 
-class Line: public IShape {
+class Line : public IShape {
   Point a_;
   Point b_;
 
-public:
+ public:
   Line(const Point& start, const Point& end);
 
   int64_t GetA() const;
@@ -93,11 +90,11 @@ public:
 };
 
 
-class Ray: public IShape {
+class Ray : public IShape {
   Point o_;
   Point a_;
 
-public:
+ public:
   Point GetA() const;
   Vector GetVector() const;
 
@@ -111,7 +108,7 @@ class Circle : public IShape {
   Point o_;
   int64_t r_;
 
-public:
+ public:
   Point GetCentre() const;
   int64_t GetRadius() const;
 

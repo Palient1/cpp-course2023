@@ -32,7 +32,7 @@ Vector& Vector::operator+=(const Vector& vector) {
   return *this;
 }
 
-Vector& Vector::operator-=(const Vector& vector) {  return *this += -vector; }
+Vector& Vector::operator-=(const Vector& vector) { return *this += -vector; }
 
 Vector& Vector::operator*=(const int& number) {
   x_ *= number;
@@ -136,7 +136,7 @@ bool Segment::ContainsPoint(const Point& point) const {
 bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
   Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
-                      segment.GetB().GetY() - segment.GetA().GetY()};
+                    segment.GetB().GetY() - segment.GetA().GetY()};
   return ((vector1 ^ vector2) == 0 && (this->ContainsPoint(segment.GetA()) ||
                                        this->ContainsPoint(segment.GetB())) ||
           DetMat(b_.GetY() - a_.GetY(), b_.GetX() - a_.GetX(),
@@ -173,7 +173,7 @@ bool Line::ContainsPoint(const Point& point) const {
 }
 
 bool Line::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA(), a_, b_)  *
+  return (LineEquation(segment.GetA(), a_, b_) *
               LineEquation(segment.GetB(), a_, b_) <=
           0);
 }
@@ -204,7 +204,7 @@ bool Ray::ContainsPoint(const Point& point) const {
   return (LineEquation(point, o_, a_) == 0 &&
           (LineEquation(a_, o_, normal_vector) *
                LineEquation(point, o_, normal_vector) >=
-          0));
+           0));
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
@@ -216,11 +216,11 @@ bool Ray::CrossSegment(const Segment& segment) const {
     return false;
   }
   Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(),
-                                        -segment_line.GetC(), segment_line.GetB()) /
-                                    det_system,
+                                -segment_line.GetC(), segment_line.GetB()) /
+                            det_system,
                         -DetMat(ray_line.GetA(), -ray_line.GetC(),
-                                        segment_line.GetA(), -segment_line.GetC()) /
-                                    det_system};
+                                segment_line.GetA(), -segment_line.GetC()) /
+                            det_system};
   return (segment.ContainsPoint(intersection) &&
           this->ContainsPoint(intersection));
 }
@@ -237,7 +237,7 @@ int64_t Circle::GetRadius() const { return r_; }
 
 // VIRTUAL METHODS
 
-void Circle::Move(const Vector& vector) {  o_.Move(vector); }
+void Circle::Move(const Vector& vector) { o_.Move(vector); }
 
 bool Circle::ContainsPoint(const Point& point) const {
   return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
@@ -249,7 +249,7 @@ bool Circle::CrossSegment(const Segment& segment) const {
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
           (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) /
              (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <=
-          r_;
+         r_;
 }
 
 IShape* Circle::Clone() { return new Circle(*this); }
