@@ -15,7 +15,7 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
 // CONSTRUCTORS
 
 Vector::Vector() : x_(0), y_(0) {};
-Vector::Vector(int64_t x_coord, int64_t y_coord) : x_(x), y_(y) {};
+Vector::Vector(int64_t x_coord, int64_t y_coord) : x_(x_coord), y_(y_coord) {};
 
 
 // PUBLIC METHODS
@@ -248,8 +248,8 @@ bool Ray::CrossSegment(const Segment& segment) const {
   if (det_system != 0) {
     return false;
   }
-  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(), -segment_line.GetC(), segment_line.GetB()) / detSystem,
-                        -DetMat(ray_line.GetA(), -ray_line.GetC(), segment_line.GetA(), -segment_line.GetC()) / detSystem};
+  Point intersection = {-DetMat(-ray_line.GetC(), ray_line.GetB(), -segment_line.GetC(), segment_line.GetB()) / det_system,
+                        -DetMat(ray_line.GetA(), -ray_line.GetC(), segment_line.GetA(), -segment_line.GetC()) / det_system};
   return (segment.ContainsPoint(intersection) && this->ContainsPoint(intersection));
 }
 
