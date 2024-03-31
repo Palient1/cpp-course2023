@@ -3,6 +3,9 @@
 
 int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
 
+class Point;
+class Segment;
+
 class Vector {
   int64_t x_;
   int64_t y_;
@@ -11,6 +14,7 @@ class Vector {
   Vector();
   Vector(const int64_t& x_coord, const int64_t& y_coord);
   Vector(const Vector& vector);
+  Vector(const Point& point);
 
   int64_t GetX() const;
   int64_t GetY() const;
@@ -28,9 +32,6 @@ class Vector {
   friend Vector operator*(const Vector& vector, const int& number);
   friend Vector operator*(const int& number, const Vector& vector);
 };
-
-class Point;
-class Segment;
 
 class IShape {
  public:
