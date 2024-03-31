@@ -60,7 +60,7 @@ class Segment : public IShape {
   Point a_;
   Point b_;
 
-public:
+ public:
   Point GetA() const;
   Point GetB() const;
 
@@ -88,7 +88,6 @@ class Line : public IShape {
   bool CrossSegment(const Segment& segment) const override;
   IShape* Clone() override;
 };
-
 
 class Ray : public IShape {
   Point o_;
