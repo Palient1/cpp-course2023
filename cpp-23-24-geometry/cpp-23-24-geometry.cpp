@@ -147,19 +147,10 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  Vector seg_vec_a = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
-  Vector seg_vec_a1 = {segment.GetA().GetX() - a_.GetX(),
-                       segment.GetA().GetY() - a_.GetY()};
-  Vector seg_vec_a2 = {segment.GetB().GetX() - a_.GetX(),
-                       segment.GetB().GetY() - a_.GetY()};
-  Vector seg_vec_b1 = {segment.GetA().GetX() - b_.GetX(),
-                       segment.GetA().GetY() - b_.GetY()};
-  Vector seg_vec_b2 = {segment.GetB().GetX() - b_.GetX(),
-                       segment.GetB().GetY() - b_.GetY()};
-  return (((seg_vec_a * seg_vec_a1) > 0 && (seg_vec_a * seg_vec_a2) > 0) ||
-          ((seg_vec_a * seg_vec_a1) == 0 && (seg_vec_a * seg_vec_a2) == 0)) &&
-         (((-seg_vec_a * seg_vec_b1) > 0 && (-seg_vec_a * seg_vec_b2) > 0) ||
-          ((-seg_vec_a * seg_vec_b1) == 0 && (-seg_vec_a * seg_vec_b2) == 0));
+  return (LineEquation(segment.GetA(), a_, b_) *
+          LineEquation(segment.GetB(), a_, b_) <= 0) &&
+          (LineEquation(a_, segment.GetA(), segment.GetB()) *
+           LineEquation(b_, segment.GetA(), segment.GetB()) <= 0);
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
