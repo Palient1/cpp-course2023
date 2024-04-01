@@ -159,7 +159,8 @@ bool Segment::CrossSegment(const Segment& segment) const {
   }
   return (Area(a_, b_, segment.GetA()) >= 0 ||
           Area(a_, b_, segment.GetB()) >= 0) &&
-         (Area(a_, b_, segment.GetA()) <= 0 || Area(a_, b_, segment.GetB()) <= 0);
+         (Area(a_, b_, segment.GetA()) <= 0 ||
+          Area(a_, b_, segment.GetB()) <= 0);
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
