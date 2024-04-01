@@ -5,8 +5,10 @@ int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
 }
 
 int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
-  return DetMat(point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY(),
-                point3.GetX() - point1.GetX(), point3.GetY() - point1.GetY());
+  Vector p1p2 = {point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY()};
+  Vector p2p3 = {point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY()};
+  Vector p3p1 = {point1.GetX() - point3.GetX(), point1.GetY() - point3.GetY()};
+  return (p1p2 ^ p2p3) + (p2p3 ^ p3p1) + (p3p1 ^ p1p2);
 }
 
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
