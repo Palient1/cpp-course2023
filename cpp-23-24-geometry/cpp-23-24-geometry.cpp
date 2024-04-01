@@ -5,8 +5,8 @@ int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
 }
 
 int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
-  return DetMat(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY(),
-                point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY());
+  return DetMat(point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY(),
+                point3.GetX() - point1.GetX(), point3.GetY() - point1.GetY());
 }
 
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
@@ -154,7 +154,7 @@ bool Segment::ContainsPoint(const Point& point) const {
 bool Segment::CrossSegment(const Segment& segment) const {
   return ((Area(a_, b_, segment.GetA()) * Area(a_, b_, segment.GetB()) <= 0) &&
           (Area(segment.GetA(), segment.GetB(), a_) *
-           Area(segment.GetA(), segment.GetB(), b_)) <= 0) &&
+           Area(segment.GetA(), segment.GetB(), b_)) <= 0) ||
          (a_.CrossSegment(segment) || b_.CrossSegment(segment));
 }
 
