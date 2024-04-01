@@ -111,11 +111,11 @@ bool Point::ContainsPoint(const Point& point) const {
 }
 
 bool Point::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {x_ - segment.GetA().GetX(), y_ - segment.GetA().GetY()};
+  /*Vector vector1 = {x_ - segment.GetA().GetX(), y_ - segment.GetA().GetY()};
   Vector vector2 = {x_ - segment.GetB().GetX(), y_ - segment.GetB().GetY()};
   if ((vector1 ^ vector2) != 0) {
     return false;
-  }
+  }*/
   return ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) &&
           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY())) ||
          ((segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX()) &&
