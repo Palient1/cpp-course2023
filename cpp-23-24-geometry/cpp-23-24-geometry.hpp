@@ -1,10 +1,11 @@
 #pragma once
 #include <cstdint>
 
-int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
-
 class Point;
 class Segment;
+
+int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
+int64_t Area(const Point& point1, const Point& point2, const Point& point3);
 
 class Vector {
   int64_t x_;

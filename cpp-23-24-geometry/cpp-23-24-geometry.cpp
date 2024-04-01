@@ -4,6 +4,11 @@ int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
   return (mat_a * mat_c - mat_b * mat_d);
 }
 
+int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
+  return DetMat(point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY(),
+                point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY());
+}
+
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
   return (point.GetX() * (end.GetY() - start.GetY()) +
           point.GetY() * (start.GetX() - end.GetX()) +
@@ -147,12 +152,11 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA(), a_, b_) *
-              LineEquation(segment.GetB(), a_, b_) <=
-          0) &&
-         (LineEquation(a_, segment.GetA(), segment.GetB()) *
-              LineEquation(b_, segment.GetA(), segment.GetB()) <=
-          0);
+  return ((Area(a_, b_, segment.GetA()) *
+             Area(a_, b_, segment.GetB())) &&
+         (Area(segment.GetA(), segment.GetB(), a_) *
+             Area(segment.GetA(), segment.GetB(), b_))) ||
+         (a_.CrossSegment(segment) && b_.CrossSegment(segment));
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
