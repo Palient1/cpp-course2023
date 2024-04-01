@@ -154,10 +154,12 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
+  if (a_.CrossSegment(segment) || b_.CrossSegment(segment)) {
+    return true;
+  }
   return ((Area(a_, b_, segment.GetA()) * Area(a_, b_, segment.GetB()) <= 0) &&
           (Area(segment.GetA(), segment.GetB(), a_) *
-           Area(segment.GetA(), segment.GetB(), b_)) <= 0) ||
-         (a_.CrossSegment(segment) || b_.CrossSegment(segment));
+           Area(segment.GetA(), segment.GetB(), b_)) <= 0);
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
