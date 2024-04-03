@@ -162,7 +162,8 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector4 = {segment.GetB().GetX() - a_.GetX(),
                     segment.GetB().GetY() - a_.GetY()};
 
-  if (a_.CrossSegment(segment) || b_.CrossSegment(segment)) {
+  if (a_.CrossSegment(segment) || b_.CrossSegment(segment) ||
+      segment.GetA().CrossSegment(*this) || segment.GetB().CrossSegment(*this)) {
     return true;
   }
   if ((vector1 ^ vector2) == 0) {
