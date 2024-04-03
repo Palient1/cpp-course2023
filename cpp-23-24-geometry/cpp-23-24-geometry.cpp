@@ -247,7 +247,7 @@ bool Ray::CrossSegment(const Segment& segment) const {
   Vector seg_vec2 = {o_.GetX() - segment.GetB().GetX(),
                      o_.GetY() - segment.GetB().GetY()};
   if (((ray_vec * seg_vec1) >= 0 && (ray_vec * seg_vec2) < 0) ||
-     ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) >= 0)) {
+      ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) >= 0)) {
     return true;
   }
   return ((ray_vec ^ seg_vec1) * (ray_vec ^ seg_vec2) <= 0);
