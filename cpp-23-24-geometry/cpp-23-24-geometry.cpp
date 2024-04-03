@@ -255,7 +255,7 @@ bool Ray::CrossSegment(const Segment& segment) const {
   Vector seg_vec2 = {segment.GetB().GetX() - o_.GetX(),
                      segment.GetB().GetY() - o_.GetY()};
   if ((this->ContainsPoint(segment.GetA()) ||
-       this->ContainsPoint(segment.GetA()))) {
+       this->ContainsPoint(segment.GetB()))) {
     return true;
   }
   if ((ray_vec ^ seg_vec) == 0) {
