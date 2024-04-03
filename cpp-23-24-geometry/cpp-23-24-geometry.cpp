@@ -287,7 +287,7 @@ bool Circle::ContainsPoint(const Point& point) const {
 bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
   if (PointsDistance(segment.GetA(), o_) < 0 &&
-          PointsDistance(segment.GetB(), o_) < 0) {
+      PointsDistance(segment.GetB(), o_) < 0) {
     return false;
   }
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
