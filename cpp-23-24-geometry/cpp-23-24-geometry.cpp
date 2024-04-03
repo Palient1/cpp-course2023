@@ -165,7 +165,7 @@ bool Segment::CrossSegment(const Segment& segment) const {
     return false;
   }
   if (LineEquation(segment.GetA(), a_, b_) *
-      LineEquation(segment.GetB(), a_, b_) >
+          LineEquation(segment.GetB(), a_, b_) >
       0) {
     return false;
   }
