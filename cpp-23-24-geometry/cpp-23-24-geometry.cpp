@@ -157,8 +157,10 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
   Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
                     segment.GetB().GetY() - segment.GetA().GetY()};
-  Vector vector3 = {segment.GetA().GetX() - a_.GetX(), segment.GetA().GetY() - a_.GetY()};
-  Vector vector4 = {segment.GetB().GetX() - a_.GetX(), segment.GetB().GetY() - a_.GetY()};
+  Vector vector3 = {segment.GetA().GetX() - a_.GetX(),
+                    segment.GetA().GetY() - a_.GetY()};
+  Vector vector4 = {segment.GetB().GetX() - a_.GetX(),
+                    segment.GetB().GetY() - a_.GetY()};
 
   if (a_.CrossSegment(segment) || segment.GetB().CrossSegment(segment)) {
     return true;
@@ -166,8 +168,7 @@ bool Segment::CrossSegment(const Segment& segment) const {
   if ((vector1 ^ vector2) == 0) {
     return false;
   }
-  return ((vector1 ^ vector3) < 0 &&
-          (vector1 ^ vector4) < 0);
+  return ((vector1 ^ vector3) < 0 && (vector1 ^ vector4) < 0);
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
