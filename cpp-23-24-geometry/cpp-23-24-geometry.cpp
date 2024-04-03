@@ -10,10 +10,9 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
           (start.GetY() * end.GetX() - start.GetX() * end.GetY()));
 }
 
-int64_t CircleEquation(const Point& point, const Point& center, const int64_t& radius) {
-  return ((point.GetX() - center.GetX()) * (point.GetX() - center.GetX()) +
-          (point.GetY() - center.GetY()) * (point.GetY() - center.GetY())) <
-          radius * radius;
+int64_t PointsDistance(const Point& point1, const Point& point2) {
+  return ((point1.GetX() - point2.GetX()) * (point1.GetX() - point2.GetX()) +
+          (point1.GetY() - point2.GetY()) * (point1.GetY() - point2.GetY()));
 }
 
 // VECTOR
@@ -287,8 +286,8 @@ bool Circle::ContainsPoint(const Point& point) const {
 
 bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
-  if (CircleEquation(segment.GetA(), o_, r_) < 0 &&
-          CircleEquation(segment.GetB(), o_, r_) < 0) {
+  if (PointsDistance(segment.GetA(), o_) < 0 &&
+          PointsDistance(segment.GetB(), o_) < 0) {
     return false;
   }
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
