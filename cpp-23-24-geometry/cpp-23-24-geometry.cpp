@@ -118,9 +118,9 @@ bool Point::CrossSegment(const Segment& segment) const {
   if ((vector1 ^ vector2) != 0) {
     return false;
   }
-  return ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) &&
-          (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY())) ||
-         ((segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX()) &&
+  return ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
+          ((segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX()) &&
+           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY())) ||
           (segment.GetB().GetY() <= y_ && y_ <= segment.GetA().GetY()));
 }
 
@@ -157,18 +157,9 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
   Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
                     segment.GetB().GetY() - segment.GetA().GetY()};
-  Vector vector3 = {segment.GetA().GetX() - a_.GetX(),
-                    segment.GetA().GetY() - a_.GetY()};
-  Vector vector4 = {segment.GetB().GetX() - a_.GetX(),
-                    segment.GetB().GetY() - a_.GetY()};
-  Vector vector5 = {segment.GetA().GetX() - b_.GetX(),
-                    segment.GetA().GetY() - b_.GetY()};
-  Vector vector6 = {segment.GetB().GetX() - b_.GetX(),
-                    segment.GetB().GetY() - b_.GetY()};
 
-  if (a_.CrossSegment(segment) || b_.CrossSegment(segment) ||
-      segment.GetA().CrossSegment(*this) ||
-      segment.GetB().CrossSegment(*this)) {
+  if (this->ContainsPoint(segment.GetA()) || this->ContainsPoint(segment.GetB()) ||
+      segment.ContainsPoint(a_) || segment.ContainsPoint(b_)) {
     return true;
   }
   if ((vector1 ^ vector2) == 0) {
