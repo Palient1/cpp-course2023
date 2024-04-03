@@ -251,11 +251,14 @@ bool Ray::CrossSegment(const Segment& segment) const {
       ((ray_vec ^ seg_vec1) != 0 && (ray_vec ^ seg_vec2) != 0)) {
     return false;
   }
+  if (((ray_vec ^ seg_vec1) * (ray_vec ^ seg_vec2) <= 0)) {
+    return true;
+  }
   if ((((ray_vec * seg_vec1) >= 0 && (ray_vec * seg_vec2) < 0) ||
        ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) >= 0))) {
     return false;
   }
-  return ((ray_vec ^ seg_vec1) * (ray_vec ^ seg_vec2) <= 0);
+  return false;
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
