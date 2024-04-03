@@ -255,20 +255,17 @@ bool Ray::CrossSegment(const Segment& segment) const {
   Vector seg_vec2 = {segment.GetB().GetX() - o_.GetX(),
                      segment.GetB().GetY() - o_.GetY()};
   if ((this->ContainsPoint(segment.GetA()) ||
-      this->ContainsPoint(segment.GetA()))) {
+       this->ContainsPoint(segment.GetA()))) {
     return true;
   }
   if ((ray_vec ^ seg_vec) == 0) {
     return false;
   }
-  if (Area(a_, segment.GetA(), o_) <
-        0 ||
-      Area(a_, segment.GetB(), o_) <
-        0) {
+  if (Area(a_, segment.GetA(), o_) < 0 ||
+      Area(a_, segment.GetB(), o_) < 0) {
     return false;
   }
-  return (seg_vec1 * seg_vec > 0) ||
-          (seg_vec2 * seg_vec > 0);
+  return (seg_vec1 * seg_vec > 0) || (seg_vec2 * seg_vec > 0);
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
