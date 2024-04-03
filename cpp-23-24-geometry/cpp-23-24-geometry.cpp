@@ -119,8 +119,8 @@ bool Point::CrossSegment(const Segment& segment) const {
     return false;
   }
   return ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
-          ((segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX()) &&
-           (segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY())) ||
+          (segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX())) &&
+         ((segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()) ||
           (segment.GetB().GetY() <= y_ && y_ <= segment.GetA().GetY()));
 }
 
