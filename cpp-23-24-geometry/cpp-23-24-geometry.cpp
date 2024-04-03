@@ -164,6 +164,11 @@ bool Segment::CrossSegment(const Segment& segment) const {
   if ((vector1 ^ vector2) == 0) {
     return false;
   }
+  if (LineEquation(segment.GetA(), a_, b_) *
+      LineEquation(segment.GetB(), a_, b_) >
+      0) {
+    return false;
+  }
   return (LineEquation(a_, segment.GetA(), segment.GetB()) *
                   LineEquation(b_, segment.GetA(), segment.GetB()) <
               0 &&
@@ -281,7 +286,7 @@ bool Circle::ContainsPoint(const Point& point) const {
     return true;
   }
   return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
-          ((point.GetY() - o_.GetY()) * (point.GetY() - o_.GetY()))) == r_ * r_;
+          ((point.GetY() - o_.GetY()) * (point.GetY() - o_.GetY()))) <= r_ * r_;
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
