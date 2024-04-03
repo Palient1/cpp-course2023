@@ -1,9 +1,5 @@
 #include "cpp-23-24-geometry.hpp"
 
-int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
-  return (mat_a * mat_c - mat_b * mat_d);
-}
-
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
   return (point.GetX() * (end.GetY() - start.GetY()) +
           point.GetY() * (start.GetX() - end.GetX()) +
@@ -13,6 +9,13 @@ int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
 int64_t PointsDistance(const Point& point1, const Point& point2) {
   return ((point1.GetX() - point2.GetX()) * (point1.GetX() - point2.GetX()) +
           (point1.GetY() - point2.GetY()) * (point1.GetY() - point2.GetY()));
+}
+
+int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
+  Vector p1p2 = {point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY()};
+  Vector p2p3 = {point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY()};
+  Vector p3p1 = {point1.GetX() - point3.GetX(), point1.GetY() - point3.GetY()};
+  return (p1p2 ^ p2p3) + (p2p3 ^ p3p1) + (p3p1 ^ p1p2);
 }
 
 // VECTOR
@@ -245,23 +248,27 @@ bool Ray::ContainsPoint(const Point& point) const {
 
 bool Ray::CrossSegment(const Segment& segment) const {
   Vector ray_vec = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
+  Vector seg_vec = {segment.GetA().GetX() - segment.GetB().GetX(),
+                    segment.GetA().GetY() - segment.GetB().GetX()};
   Vector seg_vec1 = {segment.GetA().GetX() - o_.GetX(),
                      segment.GetA().GetY() - o_.GetY()};
   Vector seg_vec2 = {segment.GetB().GetX() - o_.GetX(),
                      segment.GetB().GetY() - o_.GetY()};
-  if ((((ray_vec * seg_vec1) >= 0 && (ray_vec * seg_vec2) < 0) ||
-       ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) >= 0)) &&
-      ((ray_vec ^ seg_vec1) != 0 && (ray_vec ^ seg_vec2) != 0)) {
-    return false;
-  }
-  if (((ray_vec ^ seg_vec1) * (ray_vec ^ seg_vec2) <= 0)) {
+  if ((this->ContainsPoint(segment.GetA()) ||
+      this->ContainsPoint(segment.GetA()))) {
     return true;
   }
-  if ((((ray_vec * seg_vec1) >= 0 && (ray_vec * seg_vec2) < 0) ||
-       ((ray_vec * seg_vec1) < 0 && (ray_vec * seg_vec2) >= 0))) {
+  if ((ray_vec ^ seg_vec) == 0) {
     return false;
   }
-  return false;
+  if (Area(a_, segment.GetA(), o_) <
+        0 ||
+      Area(a_, segment.GetB(), o_) <
+        0) {
+    return false;
+  }
+  return (seg_vec1 * seg_vec > 0) ||
+          (seg_vec2 * seg_vec > 0);
 }
 
 IShape* Ray::Clone() { return new Ray(*this); }
