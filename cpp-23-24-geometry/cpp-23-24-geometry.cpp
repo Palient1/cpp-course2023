@@ -279,6 +279,9 @@ int64_t Circle::GetRadius() const { return r_; }
 void Circle::Move(const Vector& vector) { o_.Move(vector); }
 
 bool Circle::ContainsPoint(const Point& point) const {
+  if (point.GetX() == o_.GetX() && point.GetY() == o_.GetY()) {
+    return true;
+  }
   return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
           ((point.GetY() - o_.GetY()) * (point.GetY() - o_.GetY()))) == r_ * r_;
 }
@@ -286,9 +289,8 @@ bool Circle::ContainsPoint(const Point& point) const {
 bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
-          (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) /
-             (line.GetA() * line.GetA() + line.GetB() * line.GetB()) <=
-         r_;
+          (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) <=
+         r_ * (line.GetA() * line.GetA() + line.GetB() * line.GetB());
 }
 
 IShape* Circle::Clone() { return new Circle(*this); }
