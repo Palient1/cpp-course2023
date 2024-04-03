@@ -187,7 +187,7 @@ int64_t Line::GetA() const { return (b_.GetY() - a_.GetY()); }
 int64_t Line::GetB() const { return (a_.GetX() - b_.GetX()); }
 
 int64_t Line::GetC() const {
-  return (a_.GetY() * b_.GetY() - a_.GetX() * b_.GetY());
+  return (a_.GetY() * b_.GetX() - a_.GetX() * b_.GetY());
 }
 
 // VIRTUAL METHODS
