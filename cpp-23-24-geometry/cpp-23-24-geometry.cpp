@@ -292,8 +292,7 @@ bool Circle::CrossSegment(const Segment& segment) const {
               (o_.GetY() - segment.GetA().GetY()) <
           (r_ * r_) &&
       ((o_.GetX() - segment.GetB().GetX()) *
-       (o_.GetY() - segment.GetB().GetY())) <
-  (r_ * r_)) {
+       (o_.GetY() - segment.GetB().GetY())) < (r_ * r_)) {
     return false;
   }
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
