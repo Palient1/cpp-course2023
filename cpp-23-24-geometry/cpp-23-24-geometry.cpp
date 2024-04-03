@@ -290,7 +290,7 @@ bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
           (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) <=
-         r_ * (line.GetA() * line.GetA() + line.GetB() * line.GetB());
+         r_ * r_ * (line.GetA() * line.GetA() + line.GetB() * line.GetB());
 }
 
 IShape* Circle::Clone() { return new Circle(*this); }
