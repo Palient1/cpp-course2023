@@ -4,17 +4,16 @@ int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d) {
   return (mat_a * mat_c - mat_b * mat_d);
 }
 
-int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
-  Vector p1p2 = {point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY()};
-  Vector p2p3 = {point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY()};
-  Vector p3p1 = {point1.GetX() - point3.GetX(), point1.GetY() - point3.GetY()};
-  return (p1p2 ^ p2p3) + (p2p3 ^ p3p1) + (p3p1 ^ p1p2);
-}
-
 int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
   return (point.GetX() * (end.GetY() - start.GetY()) +
           point.GetY() * (start.GetX() - end.GetX()) +
           (start.GetY() * end.GetX() - start.GetX() * end.GetY()));
+}
+
+int64_t CircleEquation(const Point& point, const Point& center, const int64_t& radius) {
+  return ((point.GetX() - center.GetX()) * (point.GetX() - center.GetX()) +
+          (point.GetY() - center.GetY()) * (point.GetY() - center.GetY())) <
+          radius * radius;
 }
 
 // VECTOR
@@ -288,11 +287,8 @@ bool Circle::ContainsPoint(const Point& point) const {
 
 bool Circle::CrossSegment(const Segment& segment) const {
   Line line = {segment.GetA(), segment.GetB()};
-  if ((o_.GetX() - segment.GetA().GetX()) *
-              (o_.GetY() - segment.GetA().GetY()) <
-          (r_ * r_) &&
-      ((o_.GetX() - segment.GetB().GetX()) *
-       (o_.GetY() - segment.GetB().GetY())) < (r_ * r_)) {
+  if (CircleEquation(segment.GetA(), o_, r_) < 0 &&
+          CircleEquation(segment.GetB(), o_, r_) < 0) {
     return false;
   }
   return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *

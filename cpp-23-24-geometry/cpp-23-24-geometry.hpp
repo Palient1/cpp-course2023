@@ -5,7 +5,7 @@ class Point;
 class Segment;
 
 int64_t DetMat(int64_t mat_a, int64_t mat_b, int64_t mat_c, int64_t mat_d);
-int64_t Area(const Point& point1, const Point& point2, const Point& point3);
+int64_t CircleEquation(const Point& point, const Point& center, const int64_t& radius);
 
 class Vector {
   int64_t x_;
