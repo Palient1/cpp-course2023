@@ -12,9 +12,9 @@ int64_t PointsDistance(const Point& point1, const Point& point2) {
 }
 
 int64_t Area(const Point& point1, const Point& point2, const Point& point3) {
-  Vector p1p2 = {point2.GetX() - point1.GetX(), point2.GetY() - point1.GetY()};
-  Vector p2p3 = {point3.GetX() - point2.GetX(), point3.GetY() - point2.GetY()};
-  Vector p3p1 = {point1.GetX() - point3.GetX(), point1.GetY() - point3.GetY()};
+  Vector p1p2 = {point2 - point1};
+  Vector p2p3 = {point3 - point2};
+  Vector p3p1 = {point1 - point3};
   return (p1p2 ^ p2p3) + (p2p3 ^ p3p1) + (p3p1 ^ p1p2);
 }
 
@@ -114,15 +114,12 @@ bool Point::ContainsPoint(const Point& point) const {
 }
 
 bool Point::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {x_ - segment.GetA().GetX(), y_ - segment.GetA().GetY()};
-  Vector vector2 = {x_ - segment.GetB().GetX(), y_ - segment.GetB().GetY()};
+  Vector vector1 = *this - segment.GetA();
+  Vector vector2 = *this - segment.GetB();
   if ((vector1 ^ vector2) != 0) {
     return false;
   }
-  return ((segment.GetA().GetX() <= x_ && x_ <= segment.GetB().GetX()) ||
-          (segment.GetB().GetX() <= x_ && x_ <= segment.GetA().GetX())) &&
-         ((segment.GetA().GetY() <= y_ && y_ <= segment.GetB().GetY()) ||
-          (segment.GetB().GetY() <= y_ && y_ <= segment.GetA().GetY()));
+  return (vector1 * vector2) < 0;
 }
 
 IShape* Point::Clone() { return new Point(*this); }
@@ -155,9 +152,8 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
-  Vector vector1 = {b_.GetX() - a_.GetX(), b_.GetY() - a_.GetY()};
-  Vector vector2 = {segment.GetB().GetX() - segment.GetA().GetX(),
-                    segment.GetB().GetY() - segment.GetA().GetY()};
+  Vector vector1 = {b_ - a_};
+  Vector vector2 = {segment.GetB() - segment.GetA()};
 
   if (this->ContainsPoint(segment.GetA()) ||
       this->ContainsPoint(segment.GetB()) || segment.ContainsPoint(a_) ||
@@ -247,13 +243,10 @@ bool Ray::ContainsPoint(const Point& point) const {
 }
 
 bool Ray::CrossSegment(const Segment& segment) const {
-  Vector ray_vec = {a_.GetX() - o_.GetX(), a_.GetY() - o_.GetY()};
-  Vector seg_vec = {segment.GetA().GetX() - segment.GetB().GetX(),
-                    segment.GetA().GetY() - segment.GetB().GetX()};
-  Vector seg_vec1 = {segment.GetA().GetX() - o_.GetX(),
-                     segment.GetA().GetY() - o_.GetY()};
-  Vector seg_vec2 = {segment.GetB().GetX() - o_.GetX(),
-                     segment.GetB().GetY() - o_.GetY()};
+  Vector ray_vec = {a_ - o_};
+  Vector seg_vec = {segment.GetA() - segment.GetB()};
+  Vector seg_vec1 = {segment.GetA() - o_};
+  Vector seg_vec2 = {segment.GetB() - o_};
   if ((this->ContainsPoint(segment.GetA()) ||
        this->ContainsPoint(segment.GetB()))) {
     return true;
