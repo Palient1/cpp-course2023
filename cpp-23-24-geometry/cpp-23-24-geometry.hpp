@@ -57,10 +57,10 @@ class Point : public IShape {
   bool ContainsPoint(const Point& point) const override;
   bool CrossSegment(const Segment& segment) const override;
   IShape* Clone() override;
-  friend Point operator-(const Point& point1, const Point& point2);
+  friend Vector operator-(const Point& point1, const Point& point2);
 };
 
-Point operator-(const Point& point1, const Point& point2);
+Vector operator-(const Point& point1, const Point& point2);
 
 class Segment : public IShape {
   Point a_;

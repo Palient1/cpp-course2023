@@ -126,8 +126,8 @@ IShape* Point::Clone() { return new Point(*this); }
 
 // ADDITIONAL METHOD
 
-Point operator-(const Point& point1, const Point& point2) {
-  Point result = {point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY()};
+Vector operator-(const Point& point1, const Point& point2) {
+  Vector result = {point1.GetX() - point2.GetX(), point1.GetY() - point2.GetY()};
   return result;
 }
 
