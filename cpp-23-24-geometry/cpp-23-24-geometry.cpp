@@ -119,7 +119,7 @@ bool Point::CrossSegment(const Segment& segment) const {
   if ((vector1 ^ vector2) != 0) {
     return false;
   }
-  return (vector1 * vector2) < 0;
+  return (vector1 * vector2) <= 0;
 }
 
 IShape* Point::Clone() { return new Point(*this); }
