@@ -152,9 +152,8 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_ - a_};
   Vector vector2 = {segment.GetB() - segment.GetA()};
 
-  if (ContainsPoint(segment.GetA()) ||
-      ContainsPoint(segment.GetB()) || segment.ContainsPoint(a_) ||
-      segment.ContainsPoint(b_)) {
+  if (ContainsPoint(segment.GetA()) || ContainsPoint(segment.GetB()) ||
+      segment.ContainsPoint(a_) || segment.ContainsPoint(b_)) {
     return true;
   }
   if ((vector1 ^ vector2) == 0) {
