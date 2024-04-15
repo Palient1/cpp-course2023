@@ -78,7 +78,6 @@ class Segment : public IShape {
   IShape* Clone() override;
 };
 
-
 class Line : public IShape {
   Point a_;
   Point b_;
