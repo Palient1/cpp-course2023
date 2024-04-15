@@ -152,8 +152,8 @@ bool Segment::CrossSegment(const Segment& segment) const {
   Vector vector1 = {b_ - a_};
   Vector vector2 = {segment.GetB() - segment.GetA()};
 
-  if (this->ContainsPoint(segment.GetA()) ||
-      this->ContainsPoint(segment.GetB()) || segment.ContainsPoint(a_) ||
+  if (ContainsPoint(segment.GetA()) ||
+      ContainsPoint(segment.GetB()) || segment.ContainsPoint(a_) ||
       segment.ContainsPoint(b_)) {
     return true;
   }
@@ -163,8 +163,12 @@ bool Segment::CrossSegment(const Segment& segment) const {
   if (!ours_seg_line.CrossSegment(segment)) {
     return false;
   }
-  return (theirs_seg_line.CrossSegment(segment) &&
-          ours_seg_line.CrossSegment(segment));
+  return theirs_seg_line.CrossSegment(segment) &&
+         !theirs_seg_line.ContainsPoint(a_) &&
+         !theirs_seg_line.ContainsPoint(b_) &&
+         ours_seg_line.CrossSegment(segment) &&
+         !ours_seg_line.ContainsPoint(segment.GetA()) &&
+         !ours_seg_line.ContainsPoint(segment.GetB());
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
