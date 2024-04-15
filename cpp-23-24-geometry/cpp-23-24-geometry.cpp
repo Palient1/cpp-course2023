@@ -1,11 +1,5 @@
 #include "cpp-23-24-geometry.hpp"
 
-int64_t LineEquation(const Point& point, const Point& start, const Point& end) {
-  return (point.GetX() * (end.GetY() - start.GetY()) +
-          point.GetY() * (start.GetX() - end.GetX()) +
-          (start.GetY() * end.GetX() - start.GetX() * end.GetY()));
-}
-
 int64_t PointsDistance(const Point& point1, const Point& point2) {
   return ((point1.GetX() - point2.GetX()) * (point1.GetX() - point2.GetX()) +
           (point1.GetY() - point2.GetY()) * (point1.GetY() - point2.GetY()));
@@ -153,6 +147,8 @@ bool Segment::ContainsPoint(const Point& point) const {
 }
 
 bool Segment::CrossSegment(const Segment& segment) const {
+  Line ours_seg_line = {a_, b_};
+  Line theirs_seg_line = {segment.GetA(), segment.GetB()};
   Vector vector1 = {b_ - a_};
   Vector vector2 = {segment.GetB() - segment.GetA()};
 
@@ -164,17 +160,11 @@ bool Segment::CrossSegment(const Segment& segment) const {
   if ((vector1 ^ vector2) == 0) {
     return false;
   }
-  if (LineEquation(segment.GetA(), a_, b_) *
-          LineEquation(segment.GetB(), a_, b_) >
-      0) {
+  if (!ours_seg_line.CrossSegment(segment)) {
     return false;
   }
-  return (LineEquation(a_, segment.GetA(), segment.GetB()) *
-                  LineEquation(b_, segment.GetA(), segment.GetB()) <
-              0 &&
-          LineEquation(segment.GetA(), a_, b_) *
-                  LineEquation(segment.GetB(), a_, b_) <
-              0);
+  return (theirs_seg_line.CrossSegment(segment) &&
+          ours_seg_line.CrossSegment(segment));
 }
 
 IShape* Segment::Clone() { return new Segment(*this); }
@@ -193,6 +183,10 @@ int64_t Line::GetC() const {
   return (a_.GetY() * b_.GetX() - a_.GetX() * b_.GetY());
 }
 
+int64_t Line::LineEquation(const Point& point) const {
+    return GetA() * point.GetX() + getB() * point.GetY() + GetC();
+}
+
 // VIRTUAL METHODS
 
 void Line::Move(const Vector& vector) {
@@ -206,8 +200,8 @@ bool Line::ContainsPoint(const Point& point) const {
 }
 
 bool Line::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA(), a_, b_) *
-              LineEquation(segment.GetB(), a_, b_) <=
+  return (LineEquation(segment.GetA()) *
+              LineEquation(segment.GetB()) <=
           0);
 }
 
@@ -237,7 +231,7 @@ void Ray::Move(const Vector& vector) {
 bool Ray::ContainsPoint(const Point& point) const {
   Line ray_line = {o_, a_};
   Point normal_vector = {ray_line.GetA(), ray_line.GetB()};
-  return (LineEquation(point, o_, a_) == 0 &&
+  return (ray_line.LineEquation(point) == 0 &&
           (LineEquation(a_, o_, normal_vector) *
                LineEquation(point, o_, normal_vector) >=
            0));
@@ -279,11 +273,7 @@ int64_t Circle::GetRadius() const { return r_; }
 void Circle::Move(const Vector& vector) { o_.Move(vector); }
 
 bool Circle::ContainsPoint(const Point& point) const {
-  if (point.GetX() == o_.GetX() && point.GetY() == o_.GetY()) {
-    return true;
-  }
-  return (((point.GetX() - o_.GetX()) * (point.GetX() - o_.GetX())) +
-          ((point.GetY() - o_.GetY()) * (point.GetY() - o_.GetY()))) <= r_ * r_;
+  return (PointsDistance(o_, point)) <= r_ * r_;
 }
 
 bool Circle::CrossSegment(const Segment& segment) const {
@@ -292,9 +282,8 @@ bool Circle::CrossSegment(const Segment& segment) const {
       PointsDistance(segment.GetB(), o_) < (r_ * r_)) {
     return false;
   }
-  return ((line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC()) *
-          (line.GetA() * o_.GetX() + line.GetB() * o_.GetY() + line.GetC())) <=
-         r_ * r_ * (line.GetA() * line.GetA() + line.GetB() * line.GetB());
+  return (line.LineEquation(o_)) <= r_ * r_ *
+            (line.GetA() * line.GetA() + line.GetB() * line.GetB());
 }
 
 IShape* Circle::Clone() { return new Circle(*this); }

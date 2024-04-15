@@ -78,7 +78,6 @@ class Segment : public IShape {
   IShape* Clone() override;
 };
 
-int64_t LineEquation(const Point& point, const Point& start, const Point& end);
 
 class Line : public IShape {
   Point a_;
@@ -90,6 +89,8 @@ class Line : public IShape {
   int64_t GetA() const;
   int64_t GetB() const;
   int64_t GetC() const;
+
+  int64_t LineEquation(const Point& point) const;
 
   void Move(const Vector& vector) override;
   bool ContainsPoint(const Point& point) const override;
