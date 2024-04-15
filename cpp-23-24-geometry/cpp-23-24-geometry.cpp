@@ -200,7 +200,7 @@ bool Line::ContainsPoint(const Point& point) const {
 }
 
 bool Line::CrossSegment(const Segment& segment) const {
-  return (LineEquation(segment.GetA()) * LineEquation(segment.GetB()) <=  0);
+  return (LineEquation(segment.GetA()) * LineEquation(segment.GetB()) <= 0);
 }
 
 IShape* Line::Clone() { return new Line(*this); }
