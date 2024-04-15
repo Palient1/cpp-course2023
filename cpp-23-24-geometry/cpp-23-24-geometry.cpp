@@ -282,7 +282,7 @@ bool Circle::CrossSegment(const Segment& segment) const {
       PointsDistance(segment.GetB(), o_) < (r_ * r_)) {
     return false;
   }
-  return (line.LineEquation(o_)) <=
+  return (line.LineEquation(o_) * line.LineEquation(o_)) <=
          r_ * r_ * (line.GetA() * line.GetA() + line.GetB() * line.GetB());
 }
 
