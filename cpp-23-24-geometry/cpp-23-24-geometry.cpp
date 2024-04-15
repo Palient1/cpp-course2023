@@ -184,7 +184,7 @@ int64_t Line::GetC() const {
 }
 
 int64_t Line::LineEquation(const Point& point) const {
-    return GetA() * point.GetX() + getB() * point.GetY() + GetC();
+  return GetA() * point.GetX() + GetB() * point.GetY() + GetC();
 }
 
 // VIRTUAL METHODS
@@ -230,10 +230,10 @@ void Ray::Move(const Vector& vector) {
 
 bool Ray::ContainsPoint(const Point& point) const {
   Line ray_line = {o_, a_};
-  Point normal_vector = {ray_line.GetA(), ray_line.GetB()};
+  Line normal_line = {o_, Point(ray_line.GetA(), ray_line.GetB())};
   return (ray_line.LineEquation(point) == 0 &&
-          (LineEquation(a_, o_, normal_vector) *
-               LineEquation(point, o_, normal_vector) >=
+          (normal_line.LineEquation(a_) *
+               normal_line.LineEquation(point) >=
            0));
 }
 
