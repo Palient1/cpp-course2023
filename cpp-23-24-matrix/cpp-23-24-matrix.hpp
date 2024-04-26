@@ -7,11 +7,11 @@
 template <size_t N, size_t M, typename T = int64_t>
 class Matrix {
  public:
-  Matrix() : matrix_(N, std::vector<T>(M, {})) {}
+  Matrix() : matrix_(N, std::vector<T>(M, T())) {}
 
   explicit Matrix(std::vector<std::vector<T>> vector) : matrix_(N, vector) {}
 
-  explicit Matrix(const T& elem) : matrix_(N, std::vector<T>(M, {elem})) {}
+  explicit Matrix(const T& elem) : matrix_(N, std::vector<T>(M, T(elem))) {}
 
   Matrix Transposed() const {
     Matrix<M, N, T> result;
