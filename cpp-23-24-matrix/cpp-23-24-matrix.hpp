@@ -69,9 +69,7 @@ class Matrix {
     return *this -= mat;
   }
 
-  Matrix<N, M, T> operator*(const T& elem) const {
-    return *this *= elem;
-  }
+  Matrix<N, M, T> operator*(const T& elem) const { return *this *= elem; }
 
   template <size_t P>
   Matrix<N, P, T> operator*(const Matrix<M, P, T>& mat) const {
