@@ -104,8 +104,7 @@ Matrix<N, M, T> operator-(const Matrix<N, M, T>& mat1,
 }
 
 template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator*(const Matrix<N, M, T>& mat,
-                          const T& elem) {
+Matrix<N, M, T> operator*(const Matrix<N, M, T>& mat, const T& elem) {
   return mat *= elem;
 }
 
