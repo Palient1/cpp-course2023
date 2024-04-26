@@ -17,7 +17,7 @@ class Matrix {
     Matrix<M, N, T> result;
     for (size_t row_num = 0; row_num < N; ++row_num) {
       for (size_t col_num = 0; col_num < M; ++col_num) {
-        result.matrix_(row_num, col_num) = matrix_[col_num][row_num];
+        result(row_num, col_num) = matrix_[col_num][row_num];
       }
     }
     return result;
