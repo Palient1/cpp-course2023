@@ -15,45 +15,45 @@ class Matrix {
 
   Matrix Transposed() const {
     Matrix<M, N, T> result;
-    for (int i = 0; i < N; ++i) {
-      for (int j = 0; j < M; ++j) {
-        result.matrix_[i][j] = matrix_[j][i];
+    for (int row_num = 0; row_num < N; ++row_num) {
+      for (int col_num = 0; col_num < M; ++col_num) {
+        result.matrix_[row_num][col_num] = matrix_[col_num][row_num];
       }
     }
     return result;
   }
 
   Matrix& operator+=(const Matrix<N, M, T>& matrix) {
-    for (int i = 0; i < N; ++i) {
-      for (int j = 0; j < M; ++j) {
-        matrix_[i][j] += matrix.matrix_[i][j];
+    for (int row_num = 0; row_num < N; ++row_num) {
+      for (int col_num = 0; col_num < M; ++col_num) {
+        matrix_[row_num][col_num] += matrix.matrix_[row_num][col_num];
       }
     }
     return *this;
   }
 
   Matrix& operator-=(const Matrix<N, M, T>& matrix) {
-    for (int i = 0; i < N; ++i) {
-      for (int j = 0; j < M; ++j) {
-        matrix_[i][j] -= matrix.matrix_[i][j];
+    for (int row_num = 0; row_num < N; ++row_num) {
+      for (int col_num = 0; col_num < M; ++col_num) {
+        matrix_[row_num][col_num] -= matrix.matrix_[row_num][col_num];
       }
     }
     return *this;
   }
 
   Matrix& operator*=(const T& elem) {
-    for (int i = 0; i < N; ++i) {
-      for (int j = 0; j < M; ++j) {
-        matrix_[i][j] *= elem;
+    for (int row_num = 0; row_num < N; ++row_num) {
+      for (int col_num = 0; col_num < M; ++col_num) {
+        matrix_[row_num][col_num] *= elem;
       }
     }
     return *this;
   }
 
   bool operator==(const Matrix& matrix) const {
-    for (int i = 0; i < N; ++i) {
-      for (int j = 0; j < M; ++j) {
-        if (matrix_[i][j] != matrix.matrix_[i][j]) {
+    for (int row_num = 0; row_num < N; ++row_num) {
+      for (int col_num = 0; col_num < M; ++col_num) {
+        if (matrix_[row_num][col_num] != matrix.matrix_[row_num][col_num]) {
           return false;
         }
       }
@@ -61,12 +61,12 @@ class Matrix {
     return true;
   }
 
-  T operator()(const size_t& i, const size_t& j) const {
-    return matrix_[i][j];
+  T operator()(const size_t& row_num, const size_t& col_num) const {
+    return matrix_[row_num][col_num];
   }
 
-  T& operator()(const size_t& i, const size_t& j) {
-    return matrix_[i][j];
+  T& operator()(const size_t& row_num, const size_t& col_num) {
+    return matrix_[row_num][col_num];
   }
 
   T Trace() {
@@ -116,8 +116,8 @@ Matrix<N, M, T> operator*(const T& elem, const Matrix<N, M, T>& mat) {
 template<size_t N, typename T>
 T TraceMat(const Matrix<N, N, T>& matrix) {
   T result = {};
-  for (int i = 0; i < N; ++i) {
-    result += matrix(i, i);
+  for (int row_num = 0; row_num < N; ++row_num) {
+    result += matrix(row_num, row_num);
   }
   return result;
 }
@@ -127,11 +127,11 @@ T TraceMat(const Matrix<N, N, T>& matrix) {
 template<size_t N, size_t M, size_t P, typename T>
 Matrix<N, P, T> MultMat(const Matrix<N, M, T>& mat1, const Matrix<M, P, T>& mat2) {
   Matrix<N, P, T> temp;
-  for (int i = 0; i < N; i++) {
-    for (int j = 0; j < P; j++) {
-      temp(i, j) = 0;
+  for (int row_num = 0; row_num < N; row_num++) {
+    for (int col_num = 0; col_num < P; col_num++) {
+      temp(row_num, col_num) = 0;
       for (int k = 0; k < M; k++) {
-        temp(i, j) += mat1(i, k) * mat2(k, j);
+        temp(row_num, col_num) += mat1(row_num, k) * mat2(k, col_num);
       }
     }
   }
