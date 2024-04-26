@@ -72,19 +72,9 @@ class Matrix {
   T Trace() { return TraceMat(*this); }
 
   template <size_t P>
-  Matrix<N, P, T> operator*=(Matrix<M, P, T> mat) {
+  Matrix<N, P, T> operator*=(const Matrix<M, P, T>& mat) {
     return MultMat(*this, mat);
   }
-
-  friend Matrix operator+(const Matrix<N, M, T>& mat1,
-                          const Matrix<N, M, T>& mat2);
-  friend Matrix operator-(const Matrix<N, M, T>& mat1,
-                          const Matrix<N, M, T>& mat2);
-  friend Matrix operator*(const Matrix<N, M, T>& mat, const T& elem);
-  friend Matrix operator*(const T& elem, const Matrix<N, M, T>& mat);
-  template <size_t P>
-  friend Matrix<N, P, T> operator*(const Matrix<N, M, T>& mat1,
-                                   const Matrix<M, P, T>& mat2);
 
  private:
   std::vector<std::vector<T>> matrix_;
