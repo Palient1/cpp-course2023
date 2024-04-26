@@ -15,8 +15,8 @@ class Matrix {
 
   Matrix Transposed() const {
     Matrix<M, N, T> result;
-    for (int row_num = 0; row_num < N; ++row_num) {
-      for (int col_num = 0; col_num < M; ++col_num) {
+    for (size_t row_num = 0; row_num < N; ++row_num) {
+      for (size_t col_num = 0; col_num < M; ++col_num) {
         result.matrix_[row_num][col_num] = matrix_[col_num][row_num];
       }
     }
@@ -24,8 +24,8 @@ class Matrix {
   }
 
   Matrix& operator+=(const Matrix<N, M, T>& matrix) {
-    for (int row_num = 0; row_num < N; ++row_num) {
-      for (int col_num = 0; col_num < M; ++col_num) {
+    for (size_t row_num = 0; row_num < N; ++row_num) {
+      for (size_t col_num = 0; col_num < M; ++col_num) {
         matrix_[row_num][col_num] += matrix.matrix_[row_num][col_num];
       }
     }
@@ -33,8 +33,8 @@ class Matrix {
   }
 
   Matrix& operator-=(const Matrix<N, M, T>& matrix) {
-    for (int row_num = 0; row_num < N; ++row_num) {
-      for (int col_num = 0; col_num < M; ++col_num) {
+    for (size_t row_num = 0; row_num < N; ++row_num) {
+      for (size_t col_num = 0; col_num < M; ++col_num) {
         matrix_[row_num][col_num] -= matrix.matrix_[row_num][col_num];
       }
     }
@@ -42,8 +42,8 @@ class Matrix {
   }
 
   Matrix& operator*=(const T& elem) {
-    for (int row_num = 0; row_num < N; ++row_num) {
-      for (int col_num = 0; col_num < M; ++col_num) {
+    for (size_t row_num = 0; row_num < N; ++row_num) {
+      for (size_t col_num = 0; col_num < M; ++col_num) {
         matrix_[row_num][col_num] *= elem;
       }
     }
@@ -51,8 +51,8 @@ class Matrix {
   }
 
   bool operator==(const Matrix& matrix) const {
-    for (int row_num = 0; row_num < N; ++row_num) {
-      for (int col_num = 0; col_num < M; ++col_num) {
+    for (size_t row_num = 0; row_num < N; ++row_num) {
+      for (size_t col_num = 0; col_num < M; ++col_num) {
         if (matrix_[row_num][col_num] != matrix.matrix_[row_num][col_num]) {
           return false;
         }
@@ -118,7 +118,7 @@ Matrix<N, M, T> operator*(const T& elem, const Matrix<N, M, T>& mat) {
 template <size_t N, typename T>
 T TraceMat(const Matrix<N, N, T>& matrix) {
   T result = {};
-  for (int row_num = 0; row_num < N; ++row_num) {
+  for (size_t row_num = 0; row_num < N; ++row_num) {
     result += matrix(row_num, row_num);
   }
   return result;
@@ -130,10 +130,10 @@ template <size_t N, size_t M, size_t P, typename T>
 Matrix<N, P, T> MultMat(const Matrix<N, M, T>& mat1,
                         const Matrix<M, P, T>& mat2) {
   Matrix<N, P, T> temp;
-  for (int row_num = 0; row_num < N; row_num++) {
-    for (int col_num = 0; col_num < P; col_num++) {
+  for (size_t row_num = 0; row_num < N; row_num++) {
+    for (size_t col_num = 0; col_num < P; col_num++) {
       temp(row_num, col_num) = 0;
-      for (int k = 0; k < M; k++) {
+      for (size_t k = 0; k < M; k++) {
         temp(row_num, col_num) += mat1(row_num, k) * mat2(k, col_num);
       }
     }
