@@ -83,7 +83,7 @@ class Matrix {
   friend Matrix operator*(const Matrix<N, M, T>& mat, const T& elem);
   friend Matrix operator*(const T& elem, const Matrix<N, M, T>& mat);
   template <size_t P>
-  friend Matrix<N, P, T> operator*(Matrix<N, M, T> mat1, Matrix<M, P, T> mat2);
+  friend Matrix<N, P, T> operator*(const Matrix<N, M, T>& mat1, const Matrix<M, P, T>& mat2);
 
  private:
   std::vector<std::vector<T>> matrix_;
@@ -142,6 +142,6 @@ Matrix<N, P, T> MultMat(const Matrix<N, M, T>& mat1,
 }
 
 template <size_t N, size_t M, size_t P, typename T>
-Matrix<N, P, T> operator*(Matrix<N, M, T> mat1, Matrix<M, P, T> mat2) {
+Matrix<N, P, T> operator*(const Matrix<N, M, T>& mat1, const Matrix<M, P, T>& mat2) {
   return (mat1 *= mat2);
 }
