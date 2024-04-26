@@ -61,6 +61,32 @@ class Matrix {
     return true;
   }
 
+  Matrix<N, M, T> operator+(const Matrix<N, M, T>& mat) const {
+    return *this += mat;
+  }
+
+  Matrix<N, M, T> operator-(const Matrix<N, M, T>& mat) const {
+    return *this -= mat;
+  }
+
+  Matrix<N, M, T> operator*(const T& elem) const {
+    return *this *= elem;
+  }
+
+  template <size_t P>
+  Matrix<N, P, T> operator*(const Matrix<M, P, T>& mat) const {
+    Matrix<N, P, T> result;
+    for (size_t row_num = 0; row_num < N; row_num++) {
+      for (size_t col_num = 0; col_num < P; col_num++) {
+        result(row_num, col_num) = 0;
+        for (size_t k = 0; k < M; k++) {
+          result(row_num, col_num) += matrix_[row_num][k] * mat(k, col_num);
+        }
+      }
+    }
+    return result;
+  }
+
   T operator()(const size_t& row_num, const size_t& col_num) const {
     return matrix_[row_num][col_num];
   }
@@ -71,38 +97,9 @@ class Matrix {
 
   T Trace() { return TraceMat(*this); }
 
-  template <size_t P>
-  Matrix<N, P, T> operator*=(const Matrix<M, P, T>& mat) {
-    return MultMat(*this, mat);
-  }
-
  private:
   std::vector<std::vector<T>> matrix_;
 };
-
-// Equal size matrix
-
-template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator+(const Matrix<N, M, T>& mat1,
-                          const Matrix<N, M, T>& mat2) {
-  return mat1 += mat2;
-}
-
-template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator-(const Matrix<N, M, T>& mat1,
-                          const Matrix<N, M, T>& mat2) {
-  return mat1 -= mat2;
-}
-
-template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator*(const Matrix<N, M, T>& mat, const T& elem) {
-  return mat *= elem;
-}
-
-template <size_t N, size_t M, typename T = int64_t>
-Matrix<N, M, T> operator*(const T& elem, const Matrix<N, M, T>& mat) {
-  return mat *= elem;
-}
 
 // Square matrix
 
@@ -113,27 +110,4 @@ T TraceMat(const Matrix<N, N, T>& matrix) {
     result += matrix(row_num, row_num);
   }
   return result;
-}
-
-// Able to multiply matrix
-
-template <size_t N, size_t M, size_t P, typename T>
-Matrix<N, P, T> MultMat(const Matrix<N, M, T>& mat1,
-                        const Matrix<M, P, T>& mat2) {
-  Matrix<N, P, T> temp;
-  for (size_t row_num = 0; row_num < N; row_num++) {
-    for (size_t col_num = 0; col_num < P; col_num++) {
-      temp(row_num, col_num) = 0;
-      for (size_t k = 0; k < M; k++) {
-        temp(row_num, col_num) += mat1(row_num, k) * mat2(k, col_num);
-      }
-    }
-  }
-  return temp;
-}
-
-template <size_t N, size_t M, size_t P, typename T>
-Matrix<N, P, T> operator*(const Matrix<N, M, T>& mat1,
-                          const Matrix<M, P, T>& mat2) {
-  return (mat1 *= mat2);
 }
