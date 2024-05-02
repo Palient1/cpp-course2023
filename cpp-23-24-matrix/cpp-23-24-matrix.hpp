@@ -16,7 +16,7 @@ class Matrix {
   Matrix<M, N, T> Transposed() const {
     Matrix<M, N, T> result;
     for (size_t row_num = 0; row_num < M; ++row_num) {
-      for (size_t col_num = 0; col_num < N; ++col_num) {
+      for (size_t col_num = 0; col_num < N  ; ++col_num) {
         result(row_num, col_num) = matrix_[col_num][row_num];
       }
     }
@@ -51,14 +51,7 @@ class Matrix {
   }
 
   bool operator==(const Matrix& matrix) const {
-    for (size_t row_num = 0; row_num < N; ++row_num) {
-      for (size_t col_num = 0; col_num < M; ++col_num) {
-        if (matrix_[row_num][col_num] != matrix.matrix_[row_num][col_num]) {
-          return false;
-        }
-      }
-    }
-    return true;
+    return matrix_ == matrix.matrix_;
   }
 
   Matrix<N, M, T> operator+(const Matrix<N, M, T>& mat) const {
@@ -79,9 +72,9 @@ class Matrix {
   template <size_t P>
   Matrix<N, P, T> operator*(const Matrix<M, P, T>& mat) const {
     Matrix<N, P, T> result;
-    for (size_t row_num = 0; row_num < N; row_num++) {
-      for (size_t col_num = 0; col_num < P; col_num++) {
-        result(row_num, col_num) = 0;
+    for (size_t col_num = 0; col_num < P; col_num++) {
+      for (size_t row_num = 0; row_num < N; row_num++) {
+        result(row_num, col_num) = T();
         for (size_t k = 0; k < M; k++) {
           result(row_num, col_num) += matrix_[row_num][k] * mat(k, col_num);
         }
