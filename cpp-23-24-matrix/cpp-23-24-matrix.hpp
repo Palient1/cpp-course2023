@@ -16,7 +16,7 @@ class Matrix {
   Matrix<M, N, T> Transposed() const {
     Matrix<M, N, T> result;
     for (size_t row_num = 0; row_num < M; ++row_num) {
-      for (size_t col_num = 0; col_num < N  ; ++col_num) {
+      for (size_t col_num = 0; col_num < N; ++col_num) {
         result(row_num, col_num) = matrix_[col_num][row_num];
       }
     }
