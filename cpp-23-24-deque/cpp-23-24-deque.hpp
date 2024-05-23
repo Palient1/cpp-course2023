@@ -157,8 +157,8 @@ class Deque {
 
   Deque(const Deque& other)
       : size_(other.size_),
-      first_(other.first_),
-      buckets_(size_ / kBucketSize + 1) {
+        first_(other.first_),
+        buckets_(size_ / kBucketSize + 1) {
     for (size_t i = 0; i < other.buckets_.size(); ++i) {
       buckets_[i] = reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
       memcpy(buckets_[i], other.buckets_[i], sizeof(T) * kBucketSize);
@@ -187,7 +187,6 @@ class Deque {
 
   Deque(const size_t& count, const T& value)
       : size_(count), first_(0), buckets_(count / kBucketSize + 1) {
-
     for (size_t i = 0; i < buckets_.size(); ++i) {
       buckets_[i] = reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
     }
@@ -374,8 +373,7 @@ class Deque {
     target->~T();
 
     for (reverse_iterator from = rbegin(), to = from + 1;
-         from != std::reverse_iterator(target) - 1;
-         ++from, ++to) {
+         from != std::reverse_iterator(target) - 1; ++from, ++to) {
       std::swap(*to, *from);
     }
 
