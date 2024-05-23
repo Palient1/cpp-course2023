@@ -1,6 +1,6 @@
+#include <algorithm>
 #include <stdexcept>
 #include <vector>
-#include <algorithm>
 
 template <typename T>
 class Deque {
@@ -28,7 +28,8 @@ class Deque {
   class Iterator {
    private:
     using iterator_typename =
-        typename std::conditional<IsConst, typename std::vector<T*>::const_iterator,
+        typename std::conditional<IsConst,
+                                  typename std::vector<T*>::const_iterator,
                                   typename std::vector<T*>::iterator>::type;
     size_t bucket_num_;
     size_t index_;
@@ -36,7 +37,6 @@ class Deque {
     T* value_;
 
    public:
-
     // Usings
 
     using value_type = std::conditional_t<IsConst, const T, T>;
@@ -58,7 +58,6 @@ class Deque {
           index_(index),
           start_(start),
           value_(start_[bucket_num_] + index_) {}
-
 
     // Cast
 
@@ -112,7 +111,7 @@ class Deque {
 
     difference_type operator-(const Iterator& other) {
       return (bucket_num_ - other.bucket_num_) * kBucketSize + index_ -
-          other.index_;
+             other.index_;
     }
 
     // Comparison operators
@@ -157,7 +156,9 @@ class Deque {
   }
 
   Deque(const Deque& other)
-      : size_(other.size_), first_(other.first_), buckets_(size_ / kBucketSize + 1) {
+      : size_(other.size_),
+      first_(other.first_),
+      buckets_(size_ / kBucketSize + 1) {
     for (size_t i = 0; i < other.buckets_.size(); ++i) {
       buckets_[i] = reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
       memcpy(buckets_[i], other.buckets_[i], sizeof(T) * kBucketSize);
@@ -229,11 +230,11 @@ class Deque {
 
   const T& operator[](const size_t& index) const {
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
   T& operator[](const size_t& index) {
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
 
   const T& at(const size_t& index) const {
@@ -241,14 +242,14 @@ class Deque {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
   T& at(const size_t& index) {
     if (index >= size_) {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
 
   // Modify elements operators
@@ -260,7 +261,7 @@ class Deque {
 
     try {
       new (buckets_[(first_ + size_) / kBucketSize] +
-          ((first_ + size_) % kBucketSize)) T(value);
+           ((first_ + size_) % kBucketSize)) T(value);
     } catch (...) {
       throw;
     }
@@ -269,7 +270,8 @@ class Deque {
   }
 
   void pop_back() {
-    (buckets_[(first_ + size_ - 1) / kBucketSize] + (size_ - 1) % kBucketSize) ->~T();
+    (buckets_[(first_ + size_ - 1) / kBucketSize] + (size_ - 1) % kBucketSize)
+        ->~T();
     --size_;
   }
 
@@ -289,7 +291,7 @@ class Deque {
   }
 
   void pop_front() {
-    (buckets_[(first_) / kBucketSize] + (first_ ) % kBucketSize)->~T();
+    (buckets_[(first_) / kBucketSize] + (first_) % kBucketSize)->~T();
     ++first_;
     --size_;
   }
@@ -309,27 +311,32 @@ class Deque {
                           buckets_.begin());
   }
   reverse_iterator rbegin() { return reverse_iterator(end()); }
-  const_reverse_iterator rbegin() const { return const_reverse_iterator(end()); }
-  const_reverse_iterator crbegin() const { return const_reverse_iterator(cend()); }
+  const_reverse_iterator rbegin() const {
+    return const_reverse_iterator(end());
+  }
+  const_reverse_iterator crbegin() const {
+    return const_reverse_iterator(cend());
+  }
 
   iterator end() {
     return iterator((first_ + size_) / kBucketSize,
-                    (first_ + size_) % kBucketSize,
-                    buckets_.begin());
+                    (first_ + size_) % kBucketSize, buckets_.begin());
   }
   const_iterator end() const {
     return const_iterator((first_ + size_) / kBucketSize,
-                          (first_ + size_) % kBucketSize,
-                          buckets_.begin());
+                          (first_ + size_) % kBucketSize, buckets_.begin());
   }
   const_iterator cend() const {
     return const_iterator((first_ + size_) / kBucketSize,
-                          (first_ + size_) % kBucketSize,
-                          buckets_.begin());
+                          (first_ + size_) % kBucketSize, buckets_.begin());
   }
   reverse_iterator rend() { return reverse_iterator(begin()); }
-  const_reverse_iterator rend() const { return const_reverse_iterator(begin() + 1); }
-  const_reverse_iterator crend() const { return const_reverse_iterator(cbegin() + 1); }
+  const_reverse_iterator rend() const {
+    return const_reverse_iterator(begin() + 1);
+  }
+  const_reverse_iterator crend() const {
+    return const_reverse_iterator(cbegin() + 1);
+  }
 
   //
 
@@ -351,7 +358,7 @@ class Deque {
          ++from, ++to) {
       std::swap(*to, *from);
     }
-    new(&(*target)) T(value);
+    new (&(*target)) T(value);
   }
 
   void erase(iterator target) {
@@ -366,7 +373,8 @@ class Deque {
 
     target->~T();
 
-    for (reverse_iterator from = rbegin(), to = from + 1; from != std::reverse_iterator(target) - 1;
+    for (reverse_iterator from = rbegin(), to = from + 1;
+         from != std::reverse_iterator(target) - 1;
          ++from, ++to) {
       std::swap(*to, *from);
     }
