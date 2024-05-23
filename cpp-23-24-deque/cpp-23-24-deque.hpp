@@ -148,7 +148,6 @@ class Deque {
   using reverse_iterator = std::reverse_iterator<iterator>;
   using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 
-
   // Constructors and destructor
 
   Deque() : size_(0), first_(0), buckets_(1) {
