@@ -261,7 +261,7 @@ class Deque {
 
     try {
       new (buckets_[(first_ + size_) / kBucketSize] +
-          ((first_ + size_) % kBucketSize)) T(value);
+           ((first_ + size_) % kBucketSize)) T(value);
     } catch (...) {
       throw;
     }
