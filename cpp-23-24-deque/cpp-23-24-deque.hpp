@@ -178,8 +178,8 @@ class Deque {
         new (buckets_[i / kBucketSize] + i % kBucketSize) T();
       }
     } catch (...) {
-      for (size_t i = 0; i < counter; ++i) {
-        (buckets_[i / kBucketSize] + i % kBucketSize)->~T();
+      for (auto &bucket: buckets_) {
+        delete[] bucket;
       }
       size_ = 0;
       throw;
@@ -199,8 +199,8 @@ class Deque {
         ++counter;
       }
     } catch (...) {
-      for (size_t i = 0; i < counter; ++i) {
-        (buckets_[i / kBucketSize] + i % kBucketSize)->~T();
+      for (auto &bucket: buckets_) {
+        delete[] bucket;
       }
       size_ = 0;
       throw;
@@ -230,11 +230,11 @@ class Deque {
 
   const T& operator[](const size_t& index) const {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& operator[](const size_t& index) {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
   const T& at(const size_t& index) const {
@@ -242,14 +242,14 @@ class Deque {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& at(const size_t& index) {
     if (index >= size_) {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
   // Modify elements operators
@@ -261,7 +261,7 @@ class Deque {
 
     try {
       new (buckets_[(first_ + size_) / kBucketSize] +
-           ((first_ + size_) % kBucketSize)) T(value);
+          ((first_ + size_) % kBucketSize)) T(value);
     } catch (...) {
       throw;
     }
