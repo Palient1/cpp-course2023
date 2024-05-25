@@ -178,7 +178,7 @@ class Deque {
         new (buckets_[i / kBucketSize] + i % kBucketSize) T();
       }
     } catch (...) {
-      for (auto& bucket: buckets_) {
+      for (auto& bucket : buckets_) {
         delete[] bucket;
       }
       size_ = 0;
@@ -199,7 +199,7 @@ class Deque {
         ++counter;
       }
     } catch (...) {
-      for (auto& bucket: buckets_) {
+      for (auto& bucket : buckets_) {
         delete[] bucket;
       }
       size_ = 0;
