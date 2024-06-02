@@ -12,6 +12,29 @@ class Deque {
   std::vector<T*> buckets_;
 
   void reallocate() {
+
+    // Move left
+    if (first_ + size_ == buckets_.size() * kBucketSize &&
+        first_  / kBucketSize > 0) {
+
+      for (size_t i = 0; i < buckets_.size() - 1; ++i) {
+        std::swap(buckets_[i], buckets_[i + 1]);
+      }
+      first_ -= kBucketSize;
+      return;
+    }
+
+    //Move right
+    if ((first_ + size_) / kBucketSize < buckets_.size() - 1 &&
+        first_ == 0) {
+      for (size_t i = buckets_.size() - 1; i > 0; --i) {
+        std::swap(buckets_[i], buckets_[i - 1]);
+      }
+      first_ += kBucketSize;;
+      return;
+    }
+
+    //Reallocate
     std::vector<T*> new_buckets(3 * buckets_.size());
     for (size_t i = 0; i < new_buckets.size(); ++i) {
       if (buckets_.size() <= i && i < 2 * buckets_.size()) {
@@ -340,6 +363,7 @@ class Deque {
     if (first_ + size_ == kBucketSize * buckets_.size()) {
       reallocate();
     }
+
 
     push_back(value);
     reverse_iterator rtarget = std::reverse_iterator(target);
