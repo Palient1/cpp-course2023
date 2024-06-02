@@ -162,7 +162,9 @@ class Deque {
         buckets_(other.buckets_.size()) {
     for (size_t i = 0; i < other.buckets_.size(); ++i) {
       buckets_[i] = reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
-      memcpy(buckets_[i], other.buckets_[i], sizeof(T) * kBucketSize);
+      for (size_t j = 0; j < kBucketSize; ++j) {
+        new (buckets_[i / kBucketSize] + i % kBucketSize + j) T(*(other.buckets_[i / kBucketSize] + i % kBucketSize + j));
+      }
     }
   }
 
@@ -178,8 +180,11 @@ class Deque {
         new (buckets_[i / kBucketSize] + i % kBucketSize) T();
       }
     } catch (...) {
-      for (auto& bucket : buckets_) {
-        delete[] bucket;
+      for (size_t  i = 0; i < buckets_.size(); ++i) {
+        delete[] buckets_[i];
+        for (size_t  j = 0; j < kBucketSize; ++j) {
+          (buckets_[i / kBucketSize] + i % kBucketSize + j)->~T();
+        }
       }
       size_ = 0;
       throw;
@@ -199,8 +204,11 @@ class Deque {
         ++counter;
       }
     } catch (...) {
-      for (auto& bucket : buckets_) {
-        delete[] bucket;
+      for (size_t  i = 0; i < buckets_.size(); ++i) {
+        delete[] buckets_[i];
+        for (size_t  j = 0; j < kBucketSize; ++j) {
+          (buckets_[i / kBucketSize] + i % kBucketSize + j)->~T();
+        }
       }
       size_ = 0;
       throw;
@@ -210,11 +218,13 @@ class Deque {
   ~Deque() {
     for (size_t i = 0; i < buckets_.size(); ++i) {
       delete[] buckets_[i];
-      (buckets_[(first_ + i) / kBucketSize] + (first_ + i) % kBucketSize)->~T();
+      for (size_t j = 0; j < kBucketSize; ++j) {
+        (buckets_[i / kBucketSize] + i % kBucketSize + j)->~T();
+      }
     }
   }
 
-  //
+//
 
   Deque& operator=(const Deque& other) {
     Deque copy(other);
@@ -226,15 +236,15 @@ class Deque {
   size_t size() const { return size_; }
   bool empty() const { return size_ == 0; };
 
-  // Element access operators
+// Element access operators
 
   const T& operator[](const size_t& index) const {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& operator[](const size_t& index) {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
   const T& at(const size_t& index) const {
@@ -242,29 +252,25 @@ class Deque {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& at(const size_t& index) {
     if (index >= size_) {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
-  // Modify elements operators
+// Modify elements operators
 
   void push_back(const T& value) {
     if (first_ + size_ == buckets_.size() * kBucketSize) {
       reallocate();
     }
 
-    try {
-      new (buckets_[(first_ + size_) / kBucketSize] +
-           ((first_ + size_) % kBucketSize)) T(value);
-    } catch (...) {
-      throw;
-    }
+    new (buckets_[(first_ + size_) / kBucketSize] +
+        ((first_ + size_) % kBucketSize)) T(value);
 
     ++size_;
   }
@@ -296,7 +302,7 @@ class Deque {
     --size_;
   }
 
-  // Iterators methods
+// Iterators methods
 
   iterator begin() { return iterator(first_, this); }
   const_iterator begin() const { return const_iterator(first_, this); }
@@ -320,7 +326,7 @@ class Deque {
     return const_reverse_iterator(cbegin());
   }
 
-  //
+//
 
   void insert(iterator target, const T& value) {
     if (target == begin()) {
@@ -335,12 +341,11 @@ class Deque {
       reallocate();
     }
 
+    push_back(value);
     reverse_iterator rtarget = std::reverse_iterator(target);
-    for (reverse_iterator it = rbegin() - 1; it != rtarget - 1; ++it) {
+    for (reverse_iterator it = rbegin(); it != rtarget - 1; ++it) {
       std::swap(*it, *(it + 1));
     }
-    new (&(*target)) T(value);
-    ++size_;
   }
 
   void erase(iterator target) {
@@ -353,7 +358,7 @@ class Deque {
       return;
     }
 
-    for (iterator it = target; it != end() - 1; ++it) {
+    for (iterator it = target; it < end() - 1; ++it) {
       std::swap(*it, *(it + 1));
     }
 
