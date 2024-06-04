@@ -14,7 +14,7 @@ class Deque {
   void reallocate() {
     // Move left
     if (first_ + size_ == buckets_.size() * kBucketSize &&
-        first_  / kBucketSize > 0) {
+        first_ / kBucketSize > 0) {
 
       for (size_t i = 0; i < buckets_.size() - 1; ++i) {
         std::swap(buckets_[i], buckets_[i + 1]);
@@ -348,7 +348,7 @@ class Deque {
     return const_reverse_iterator(cbegin());
   }
 
-//
+  //
 
   void insert(iterator target, const T& value) {
     if (target == begin()) {
