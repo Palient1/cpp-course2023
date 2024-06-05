@@ -227,11 +227,11 @@ class Deque {
 
   const T& operator[](const size_t& index) const {
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
   T& operator[](const size_t& index) {
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
 
   const T& at(const size_t& index) const {
@@ -239,14 +239,14 @@ class Deque {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
   T& at(const size_t& index) {
     if (index >= size_) {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-    [(first_ + index) % kBucketSize];
+                   [(first_ + index) % kBucketSize];
   }
 
   // Modify elements operators
@@ -257,7 +257,7 @@ class Deque {
     }
 
     new (buckets_[(first_ + size_) / kBucketSize] +
-        ((first_ + size_) % kBucketSize)) T(value);
+         ((first_ + size_) % kBucketSize)) T(value);
 
     ++size_;
   }
@@ -358,14 +358,16 @@ class Deque {
     if (size_ <= buckets_.size() / 2) {
       // Move right
       if (first_ / kBucketSize < buckets_.size() / 4) {
-        for (auto from = (first_ + size_) / kBucketSize, to = buckets_.size() - buckets_.size() / 4;
+        for (auto from = (first_ + size_) / kBucketSize,
+                  to = buckets_.size() - buckets_.size() / 4;
              from >= first_ / kBucketSize; --from, --to) {
           std::swap(from, to);
         }
       }
       // Move right
       if ((first_ + size()) / kBucketSize > buckets_.size() - buckets_.size() / 4) {
-        for (auto from = first_ / kBucketSize, to = buckets_.size() / 4;
+        for (auto from = first_ / kBucketSize,
+                  to = buckets_.size() / 4;
              from <= (first_ + size()) / kBucketSize; ++from, ++to) {
           std::swap(from, to);
         }
