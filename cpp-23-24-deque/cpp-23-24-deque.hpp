@@ -367,8 +367,7 @@ class Deque {
       // Move right
       if ((first_ + size()) / kBucketSize >
           buckets_.size() - buckets_.size() / 4) {
-        for (auto from = first_ / kBucketSize,
-                  to = buckets_.size() / 4;
+        for (auto from = first_ / kBucketSize, to = buckets_.size() / 4;
              from <= (first_ + size()) / kBucketSize; ++from, ++to) {
           std::swap(from, to);
         }
