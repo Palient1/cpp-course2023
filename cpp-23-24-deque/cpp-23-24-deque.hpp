@@ -11,40 +11,6 @@ class Deque {
   size_t first_;
   std::vector<T*> buckets_;
 
-  void reallocate() {
-    // Move left
-    if (first_ + size_ == buckets_.size() * kBucketSize &&
-        first_ / kBucketSize > 0) {
-      for (size_t i = 0; i < buckets_.size() - 1; ++i) {
-        std::swap(buckets_[i], buckets_[i + 1]);
-      }
-      first_ -= kBucketSize;
-      return;
-    }
-
-    // Move right
-    if ((first_ + size_) / kBucketSize < buckets_.size() - 1 && first_ == 0) {
-      for (size_t i = buckets_.size() - 1; i > 0; --i) {
-        std::swap(buckets_[i], buckets_[i - 1]);
-      }
-      first_ += kBucketSize;
-      return;
-    }
-
-    // Reallocate
-    std::vector<T*> new_buckets(3 * buckets_.size());
-    for (size_t i = 0; i < new_buckets.size(); ++i) {
-      if (buckets_.size() <= i && i < 2 * buckets_.size()) {
-        new_buckets[i] = buckets_[i - buckets_.size()];
-      } else {
-        new_buckets[i] =
-            reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
-      }
-    }
-    first_ += kBucketSize * buckets_.size();
-    buckets_ = new_buckets;
-  }
-
  public:
   template <bool IsConst>
   class Iterator {
@@ -261,11 +227,11 @@ class Deque {
 
   const T& operator[](const size_t& index) const {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& operator[](const size_t& index) {
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
   const T& at(const size_t& index) const {
@@ -273,14 +239,14 @@ class Deque {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
   T& at(const size_t& index) {
     if (index >= size_) {
       throw std::out_of_range("Invalid index");
     }
     return buckets_[(first_ + index) / kBucketSize]
-                   [(first_ + index) % kBucketSize];
+    [(first_ + index) % kBucketSize];
   }
 
   // Modify elements operators
@@ -291,7 +257,7 @@ class Deque {
     }
 
     new (buckets_[(first_ + size_) / kBucketSize] +
-         ((first_ + size_) % kBucketSize)) T(value);
+        ((first_ + size_) % kBucketSize)) T(value);
 
     ++size_;
   }
@@ -384,5 +350,39 @@ class Deque {
     }
 
     pop_back();
+  }
+
+ private:
+  void reallocate() {
+    // Moving
+    if (size_ <= buckets_.size() / 2) {
+      // Move right
+      if (first_ / kBucketSize < buckets_.size() / 4) {
+        for (auto from = (first_ + size_) / kBucketSize, to = buckets_.size() - buckets_.size() / 4;
+             from >= first_ / kBucketSize; --from, --to) {
+          std::swap(from, to);
+        }
+      }
+      // Move right
+      if ((first_ + size()) / kBucketSize > buckets_.size() - buckets_.size() / 4) {
+        for (auto from = first_ / kBucketSize, to = buckets_.size() / 4;
+             from <= (first_ + size()) / kBucketSize; ++from, ++to) {
+          std::swap(from, to);
+        }
+      }
+    }
+
+    // Reallocate
+    std::vector<T*> new_buckets(3 * buckets_.size());
+    for (size_t i = 0; i < new_buckets.size(); ++i) {
+      if (buckets_.size() <= i && i < 2 * buckets_.size()) {
+        new_buckets[i] = buckets_[i - buckets_.size()];
+      } else {
+        new_buckets[i] =
+            reinterpret_cast<T*>(new char[sizeof(T) * kBucketSize]);
+      }
+    }
+    first_ += kBucketSize * buckets_.size();
+    buckets_ = new_buckets;
   }
 };
